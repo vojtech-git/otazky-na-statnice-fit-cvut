@@ -1,0 +1,60 @@
+NORMALIZACE RELAČNÍHO SCHÉMATU A NORMÁLNÍ FORMY
+
+1. MOTIVACE
+Schéma lze navrhovat normalizační teorií (z FZ dekompozicí) nebo
+transformací z konceptuálního modelu (ER), která normalizaci nezaručuje,
+proto se výsledek kontroluje. Špatně navržená relace obsahuje redundanci
+(stejná informace uložená vícekrát), z ní plynou aktualizační anomálie:
+modifikační (změna se musí provést na více místech), mazací (smazáním
+jedné informace ztratím druhou), vkládací (fakt nelze zapsat bez jiného).
+Normalizace je odstraňuje dekompozicí relace.
+
+2. POJMY
+- FZ X -> Y: ke každé X-hodnotě nejvýše jedna Y-hodnota. Je to integritní
+  omezení (plyne z pravidel zadání, ne z dat).
+- Armstrong: triviální (Y ⊆ X => X -> Y), tranzitivita (X->Y, Y->Z =>
+  X->Z), kompozice (X->Y, X->Z => X->YZ), dekompozice pravé strany.
+- Uzávěr množiny FZ F+: všechny FZ odvoditelné z F.
+- Uzávěr atributů X+: X, pak opakovaně přidávám pravé strany FZ, jejichž
+  levá strana už je v X+. X -> Y platí <=> Y ⊆ X+.
+- Funkční ekvivalence X <-> Y: platí X -> Y i Y -> X.
+- Klíč: K+ = A a žádná vlastní podmnožina K to nesplňuje. Hledání:
+  atributy nikdy vpravo jsou v každém klíči; spočítám jejich uzávěr,
+  pokud není celé A, přidávám atributy, pak ověřím minimalitu.
+- Nadklíč: X+ = A (bez minimality). Podklíč: podmnožina klíče.
+  Klíčový atribut: patří do nějakého klíče; neklíčový: do žádného.
+- 1NF: všechny atributy atomické.
+- 2NF: žádný neklíčový atribut nezávisí na části klíče.
+- Tranzitivní závislost: X -> Y -> C, Y -/-> X, C není v X ani Y.
+- 3NF: žádný neklíčový atribut není tranzitivně závislý na klíči.
+- BCNF: u každé netriviální FZ X -> Y je X nadklíč.
+- Vztah: BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF. Jediný klíč nebo jen jednoatributové
+  klíče => 3NF = BCNF. Rozdíl vzniká jen u překrývajících se složených klíčů.
+- Test porušení:
+  2NF: existuje FZ X -> A, X vlastní podmnožina klíče, A neklíčový.
+  3NF: existuje netriv. FZ X -> A, X není nadklíč A A není klíčový atribut.
+  BCNF: existuje netriv. FZ X -> Y, X není nadklíč.
+
+3. PŘÍKLAD: ADRESAR(MESTO, ULICE, DUM, PSC)
+F = {MESTO ULICE -> PSC, PSC -> MESTO}
+- Problém: dvojice (PSC, MESTO) se opakuje u každé ulice a čísla domu.
+  Změna města/PSČ = úprava mnoha řádků, město bez adres nelze evidovat.
+- Klíče: DUM a ULICE nejsou nikdy vpravo, patří do každého klíče.
+  {MESTO,ULICE,DUM}+ = vše, {PSC,ULICE,DUM}+ = vše => dva překrývající
+  se klíče, minimální.
+- 2NF: ano (žádný neklíčový atribut). 3NF: ano (všechny atributy jsou
+  klíčové). BCNF: NE, PSC -> MESTO, PSC+ = {PSC, MESTO}, není nadklíč.
+- Dekompozice podle PSC -> MESTO: A(PSC, MESTO), B(PSC, ULICE, DUM).
+- P2 (bezztrátové spojení): spojením projekcí vznikne přesně původní
+  relace, žádné nové n-tice. Zde splněno: průnik PSC je klíč v A.
+- P1 (zachování FZ): F+ = (sjednocení Fi)+, žádné pravidlo se neztratí.
+  Zde porušeno: MESTO ULICE -> PSC nejde vynutit v žádné tabulce
+  (stejná ulice v městě může dostat dvě PSČ a DB to nezachytí).
+- Závěr: BCNF zde nejde bez ztráty FZ, proto se volí 3NF a schéma
+  zůstane celé.
+
+4. FUN FACTS
+- Bernsteinův algoritmus syntézy: vždy dá 3NF s P1 i P2 (přes minimální
+  pokrytí F).
+- Denormalizace: u read-only databází se záměrně zavádí redundance,
+  aby dotazy nepotřebovaly tolik JOINů.
