@@ -1,36 +1,63 @@
 BI-SI.21-1;3 úrovně pohledu na data (konceptuální, implementační, fyzická). Struktury pro ukládání dat v relačních databázích s ohledem na rychlý přístup k nim (speciální způsoby uložení, indexy apod.);BI-DBS.21
 
-## Tři úrovně pohledu
-```
-vnější pohled (uživatelé)
-─────────────────────────
-KONCEPTUÁLNÍ  ← realita, ER/UML, nezávislé na technologii
-LOGICKÁ       ← konkrétní model (relační…), DDL/DML
-─────────────────────────
-FYZICKÁ       ← soubory, bloky, indexy; uživatel ji nevidí
-```
-- **data jsou nezávislá na aplikaci**
-- **změna fyzické úrovně nemění dotazy**
+# Tři úrovně pohledu
+
+KONCEPTUÁLNÍ  ← realita, ER/UML, nezávislé na technologii, pro komunikaci odbornika se zakaznikem
+LOGICKÁ       ← konkrétní technologie, SQL/XML/Sitova, zastinuje detaily efektivity a provedeni
+FYZICKÁ       ← soubory, bloky, indexy
+
+- zmena nizsi urovne neovlivnuje navrh vyssi urovne: index nezmeni sql dotazy, sql dotazy nezmeni konceptualni navrh => nizsi uroven muzeme kdykoliv zmenit
 
 ## Konceptuální úroveň
-- **entitní typ**, **vztah**, **atribut** (doména, povinnost, identifikátor)
-- **kardinalita** 1:1, 1:N, M:N; **parcialita** povinná/nepovinná
-- **slabá entita** (identifikace vztahem), **M:N → vztahová entita** (nese atributy vztahu)
-- **role/specializace**, **ISA**, rekurzivní vztah
-- bez cizích klíčů, nezávislé na DB
-- + integritní omezení (poznámky)
-
+- ER: 
+  - Entita, vztah, atribut, integritni omezeni
+  - **kardinalita** 1:1, 1:N, M:N; **parcialita** povinná/nepovinná
+  - **slabá entita** (identifikace vztahem), **M:N → vztahová entita** (nese atributy vztahu)
+  - **role/specializace**, **ISA**
+  - rekurzivní vztah
+- UML
+  - mirne se lisi (Entita x Trida)
+  - umoznuje vetsi konceptualnu detail
+  - slozitejsi transformace na SQL
+  
 ## Logická úroveň
-- **relační model**: relace = množina n-tic, atomické hodnoty (1NF), **PK, FK**, dotazování RA / SQL, **nezávislé na fyzickém uložení**
-- IO deklarativně (PK, FK, UK, NOT NULL, CHECK), jinak **trigger**
-- další modely: **síťový, hierarchický, objektový, objektově-relační, XML, grafový**, NoSQL
+- vyjadřuje schéma **konstrukty konkrétního DB modelu**; volba modelu určuje DDL, DML i dotazovací jazyk
+
+### Relační model (hlavní)
+- jediný konstrukt: **relace** = množina n-tic nad doménami; schéma relace R(A1:D1, …, An:Dn)
+- hodnoty **atomické** (1NF); v relaci nezáleží na pořadí n-tic, **žádné duplicity**
+- tabulka ≠ relace: tabulka má pořadí řádků a může mít duplicity
+- **klíč** = minimální množina atributů jednoznačně určující n-tici; **PK, FK**
+- IO deklarativně (PK, FK, UK, NOT NULL, CHECK), složitější pravidla **trigger**
+- dotazování **neprocedurální** (RA, SQL), **nezávislé na fyzickém uložení**
+- vhodný: univerzální použití, transakční systémy (OLTP), data s pevnou strukturou
+
+### Síťový model
+- data jsou **záznamy** propojené **c-množinami** (vztah vlastník–člen), dohromady orientovaný graf
+- vazby jsou uložené přímo v datech, ne dopočítávané
+- dotazování je **navigační**: program prochází záznamy po vazbách ("jak data najít")
+- vhodný: složité vztahy M:N s předem známými přístupovými cestami; dnes spíš historický (60. léta)
+
+### Grafový model
+- data jsou **uzly** a **hrany**, obojí s vlastnostmi (**property graph**)
+- vztahy jsou plnohodnotná data, ne cizí klíče
+- dotazuje se průchodem grafu (**Cypher**, **Gremlin**), např. Neo4j
+- vhodný: sítě vztahů, hledání cest, doporučování (sociální sítě, doprava)
+
+### NoSQL
+- společný název pro nerelační DB: **dokumentové** (MongoDB), **klíč–hodnota**, **sloupcové**, grafové
+- bez pevného schématu, jednoduché dotazy, **BASE** místo ACID (eventual consistency)
+- navrženo pro **horizontální škálování** na více serverů
+- vhodný: velká a rychle rostoucí data (Big Data), jednoduchý přístup přes klíč, proměnlivá struktura dat
+
+- relační model často vyhrává: univerzální, ověřený, dost vývojářů; pro objektové aplikace ORM
 
 ## Fyzická úroveň (Oracle)
 ```
 LOGICKY:  tabulkový prostor → segment → extent → blok → řádek
 FYZICKY:  datový soubor → OS bloky
 ```
-- **tabulkový prostor = most**: segmenty ↔ datové soubory
+- tabulkový prostor = most: segmenty ↔ datové soubory
 - k DB patří i **redo/undo, řídicí soubor, slovník**
 - **ROWID** = fyzická adresa řádku `<objekt, soubor, blok, řádek>`, může se měnit, v aplikaci se nepoužívá
 - uložení tabulky: **heap, heap + index, IOT, cluster**
