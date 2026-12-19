@@ -2,63 +2,39 @@ BI-SI.21-1;3 úrovně pohledu na data (konceptuální, implementační, fyzická
 
 # Tři úrovně pohledu
 
-- Kazda uroven ma sve odborniky
-- zmena nizsi urovne neovlivnuje navrh vyssi urovne: index nezmeni sql dotazy, sql dotazy nezmeni konceptualni navrh => nizsi uroven muzeme kdykoliv vymenit
+- každá úroveň má své odborníky
+- změna nižší úrovně neovlivňuje vyšší úrovně (nezávislost dat):
+  - fyzická → logická: index nebo přesun souborů nezmění tabulky ani SQL dotazy
+  - logická → konceptuální: jiný DB model nebo DBMS nezmění konceptuální návrh
+- fyzickou úroveň lze měnit kdykoliv beze změny aplikací. Výměna logické úrovně je vetší zásah.
 
 # Konceptuální úroveň
 
 - Zabývá se modelováním reality.
 - Snaží se nebýt ovlivněna budoucími prostředky řešení. Používá se grafická notace
+- Slouží jako společný jazyk pro zakazniky a odborniky.
 - ER
   - Entita, vztah, atribut, integritni omezeni
-  - kardinalita 1:1, 1:N, M:N; **parcialita** povinná/nepovinná
+  - kardinalita 1:1, 1:N, M:N; parcialita povinná/nepovinná
   - slabá entita (identifikace vztahem), M:N → vztahová entita (nese atributy vztahu)
   - role/specializace ISA
   - rekurzivní vztah
-  - integritni omezeni
 - UML
   - mirne se lisi od ER (Entita x Trida)
   - umoznuje vetsi konceptualnu detail
   - slozitejsi transformace na SQL
   
-# Logická úroveň
+# Logická (implementační) úroveň
 
 - Vztahuje se ke konkrétnímu databázovému modelu a používá jeho konstrukční, dotazovací a manipulační prostředky
-- 
-
-## Relační model
-- jediný konstrukt: **relace** = množina n-tic nad doménami; schéma relace R(A1:D1, …, An:Dn)
-- hodnoty **atomické** (1NF); v relaci nezáleží na pořadí n-tic, **žádné duplicity**
-- tabulka ≠ relace: tabulka má pořadí řádků a může mít duplicity
-- **klíč** = minimální množina atributů jednoznačně určující n-tici; **PK, FK**
-- IO deklarativně (PK, FK, UK, NOT NULL, CHECK), složitější pravidla **trigger**
-- dotazování **neprocedurální** (RA, SQL), **nezávislé na fyzickém uložení**
-- vhodný: univerzální použití, transakční systémy (OLTP), data s pevnou strukturou
-
-## Síťový model
-- data jsou **záznamy** propojené **c-množinami** (vztah vlastník–člen), dohromady orientovaný graf
-- vazby jsou uložené přímo v datech, ne dopočítávané
-- dotazování je **navigační**: program prochází záznamy po vazbách ("jak data najít")
-- vhodný: složité vztahy M:N s předem známými přístupovými cestami; dnes spíš historický (60. léta)
-
-## Grafový model
-- data jsou **uzly** a **hrany**, obojí s vlastnostmi (**property graph**)
-- vztahy jsou plnohodnotná data, ne cizí klíče
-- dotazuje se průchodem grafu (**Cypher**, **Gremlin**), např. Neo4j
-- vhodný: sítě vztahů, hledání cest, doporučování (sociální sítě, doprava)
-
-## NoSQL
-- společný název pro nerelační DB: **dokumentové** (MongoDB), **klíč–hodnota**, **sloupcové**, grafové
-- bez pevného schématu, jednoduché dotazy, **BASE** místo ACID (eventual consistency)
-- navrženo pro **horizontální škálování** na více serverů
-- vhodný: velká a rychle rostoucí data (Big Data), jednoduchý přístup přes klíč, proměnlivá struktura dat
-
+- implementační úroveň = logická: konstrukty konkrétního DB modelu
+- relační: relace (množina n-tic), PK/FK, SQL (neprocedurální), nezávislé na fyzickém uložení
+- síťový: záznamy + c-množiny (vlastník–členové), navigační dotazování
+- grafový: uzly + hrany (Cypher), vhodné pro sítě vztahů
+- NoSQL: BASE, horizontální škálování, velká data
 - relační model často vyhrává: univerzální, ověřený, dost vývojářů; pro objektové aplikace ORM
 
 ## Fyzická úroveň (Oracle)
-
-- Jde o fyzické uložení dat.
-- Uživatelé (programátoři aplikací, příležitostní uživatelé) jsou od ní odstíněni logickou vrstvou DBMS.
 
 ### Z ceho se sklada DB?
 
@@ -66,11 +42,13 @@ LOGICKY:  tabulkový prostor → segment → extent → blok → řádek
             ↓
 FYZICKY:  datový soubor → OS bloky
 
-- tabulkovy prostor je prostor na disku
+- datovy soubor = fyzicke misto na ukladani dat na disku (opravodvy soubor)
+- tabulkový prostor = logický kontejner složený z datových souborů
 - segment je db objekt ktery potrebuje nejake misto na disku (napriklad tabulka nebo index) a patri do nejakeho tabulkoveho prostoru
 - segment se nacita po db blocich (nejmensi jednota se kterou db pracuje), db bloky obsahuji radky db
 - tabulkový prostor je most most mezi segmenty (virtualni deleni) a datové soubory (fyzicke uloziste)
-- DB take uklada i redo/undo log, řídicí soubor (kde co lezi), slovník, parametry nastaveni
+- DB take uklada i redo/undo log (recovery data), řídicí soubor (kde co lezi), slovník (nazvy tabulek...), parametry nastaveni db
+
 - ROWID = fyzická adresa řádku `<segment, soubor, blok, řádek>`, může se měnit, v aplikaci se nepoužívá
 
 ## Indexy
