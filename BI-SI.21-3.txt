@@ -54,7 +54,5 @@ F = {MESTO ULICE -> PSC, PSC -> MESTO}
   zůstane celé.
 
 4. FUN FACTS
-- Bernsteinův algoritmus syntézy: vždy dá 3NF s P1 i P2 (přes minimální
-  pokrytí F).
-- Denormalizace: u read-only databází se záměrně zavádí redundance,
-  aby dotazy nepotřebovaly tolik JOINů.
+- Bernsteinův algoritmus syntézy je algo. ktery vždy dá do 3NF s P1 i P2. Ale do BCNF to nedokaze vzdy.
+- Denormalizace: u read-only databází se záměrně zavádí redundance (nesplni se 2NF, 3NF...), aby dotazy nepotřebovaly tolik JOINů.
