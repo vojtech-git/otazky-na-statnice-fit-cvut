@@ -1,4 +1,4 @@
-NORMALIZACE RELAČNÍHO SCHÉMATU A NORMÁLNÍ FORMY
+BI-SI.21-3;Normalizace relačního schématu a normální formy (první, druhá, třetí, BCNF).;BI-DBS.21
 
 1. MOTIVACE
 Schéma lze navrhovat normalizační teorií (z FZ dekompozicí) nebo
