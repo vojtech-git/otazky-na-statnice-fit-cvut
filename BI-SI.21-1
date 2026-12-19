@@ -1,0 +1,69 @@
+BI-SI.21-1;3 úrovně pohledu na data (konceptuální, implementační, fyzická). Struktury pro ukládání dat v relačních databázích s ohledem na rychlý přístup k nim (speciální způsoby uložení, indexy apod.);BI-DBS.21
+
+## Tři úrovně pohledu
+```
+vnější pohled (uživatelé)
+─────────────────────────
+KONCEPTUÁLNÍ  ← realita, ER/UML, nezávislé na technologii
+LOGICKÁ       ← konkrétní model (relační…), DDL/DML
+─────────────────────────
+FYZICKÁ       ← soubory, bloky, indexy; uživatel ji nevidí
+```
+- **data jsou nezávislá na aplikaci**
+- **změna fyzické úrovně nemění dotazy**
+
+## Konceptuální úroveň
+- **entitní typ**, **vztah**, **atribut** (doména, povinnost, identifikátor)
+- **kardinalita** 1:1, 1:N, M:N; **parcialita** povinná/nepovinná
+- **slabá entita** (identifikace vztahem), **M:N → vztahová entita** (nese atributy vztahu)
+- **role/specializace**, **ISA**, rekurzivní vztah
+- bez cizích klíčů, nezávislé na DB
+- + integritní omezení (poznámky)
+
+## Logická úroveň
+- **relační model**: relace = množina n-tic, atomické hodnoty (1NF), **PK, FK**, dotazování RA / SQL, **nezávislé na fyzickém uložení**
+- IO deklarativně (PK, FK, UK, NOT NULL, CHECK), jinak **trigger**
+- další modely: **síťový, hierarchický, objektový, objektově-relační, XML, grafový**, NoSQL
+
+## Fyzická úroveň (Oracle)
+```
+LOGICKY:  tabulkový prostor → segment → extent → blok → řádek
+FYZICKY:  datový soubor → OS bloky
+```
+- **tabulkový prostor = most**: segmenty ↔ datové soubory
+- k DB patří i **redo/undo, řídicí soubor, slovník**
+- **ROWID** = fyzická adresa řádku `<objekt, soubor, blok, řádek>`, může se měnit, v aplikaci se nepoužívá
+- uložení tabulky: **heap, heap + index, IOT, cluster**
+
+## Indexy
+- **index** = pomocná struktura (klíč → ROWID), **vlastní segment**
+- **selektivita** = počet různých hodnot / počet řádků
+- bez indexu **full table scan** O(n); s B-stromem O(log n)
+- **automaticky pro PK a UK**
+- cena: **SELECT rychlejší, DML pomalejší**, místo na disku
+
+```
+B-strom:   kořen
+          /  |  \       větvení ~100
+       vnitřní uzly     hloubka < 4
+      /  |  |  |  \
+     listy: klíč|ROWID  ↔ propojené
+```
+
+| | B-strom | Bitmapa |
+|---|---|---|
+| selektivita | vysoká | nízká |
+| DML | levné | velmi drahé |
+| nasazení | OLTP | datové sklady (DSS/OLAP) |
+
+- **bitmapa**: bit na řádek pro každou hodnotu, kombinace pomocí AND/OR/NOT
+- **IOT**: řádky přímo v listech B-stromu, rychlejší přes PK, **jen jeden**
+- **cluster**: spojené tabulky fyzicky pohromadě, join "hotový"
+- další optimalizace: **materializované pohledy, denormalizace, partitions, distribuované DB**
+
+## Doplňující otázky
+1. *Proč bitmapový index zpomaluje DML?* (změna zamkne úsek bitmapy, souběžné zápisy se blokují)
+2. *Kdy optimalizátor index nepoužije?* (dotaz vrací velkou část tabulky, nízká selektivita, funkce nad sloupcem)
+3. *Rozdíl slabá entita × vztahová entita.*
+4. *Proč nelze ROWID jako PK?* (mění se, může se přidělit jinému řádku)
+5. *Proč jen jeden IOT na tabulku?* (data mohou být seřazená jen jedním způsobem)
