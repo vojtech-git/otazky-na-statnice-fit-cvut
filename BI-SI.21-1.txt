@@ -53,14 +53,19 @@ FYZICKÁ       ← soubory, bloky, indexy
 - relační model často vyhrává: univerzální, ověřený, dost vývojářů; pro objektové aplikace ORM
 
 ## Fyzická úroveň (Oracle)
-```
+
+### Z ceho se sklada DB?
+
 LOGICKY:  tabulkový prostor → segment → extent → blok → řádek
+            ↓
 FYZICKY:  datový soubor → OS bloky
-```
-- tabulkový prostor = most: segmenty ↔ datové soubory
-- k DB patří i **redo/undo, řídicí soubor, slovník**
-- **ROWID** = fyzická adresa řádku `<objekt, soubor, blok, řádek>`, může se měnit, v aplikaci se nepoužívá
-- uložení tabulky: **heap, heap + index, IOT, cluster**
+
+- tabulkovy prostor je prostor na disku
+- segment je db objekt ktery potrebuje nejake misto na disku (napriklad tabulka nebo index) a patri do nejakeho tabulkoveho prostoru
+- segment se nacita po db blocich (nejmensi jednota se kterou db pracuje), db bloky obsahuji radky db
+- tabulkový prostor je most most mezi segmenty (virtualni deleni) a datové soubory (fyzicke uloziste)
+- DB take uklada i redo/undo log, řídicí soubor (kde co lezi), slovník, parametry nastaveni
+- ROWID = fyzická adresa řádku `<segment, soubor, blok, řádek>`, může se měnit, v aplikaci se nepoužívá
 
 ## Indexy
 - **index** = pomocná struktura (klíč → ROWID), **vlastní segment**
