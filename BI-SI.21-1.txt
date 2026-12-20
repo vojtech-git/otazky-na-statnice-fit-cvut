@@ -24,12 +24,11 @@ LOGICKY:  tabulkový prostor → segment → extent → blok → řádek
             ↓
 FYZICKY:  datový soubor → OS bloky
 
+(nestihnu napsat, jenom nakreslit diagram ^)
 - datovy soubor = fyzicke misto na ukladani dat na disku (opravodvy soubor)
 - tabulkový prostor = logický kontejner (lepsi slovo?) složený z datových souborů fyzicky, logicky obsahuje segmenty
 - segment je db objekt ktery potrebuje nejake misto na disku (napriklad tabulka nebo index)
 - segment se nacita po db blocich (nejmensi jednota se kterou db pracuje), db bloky obsahuji radky (nase data)
-
-- k DB patří i řídicí soubor (metadata o souborech DB), redo/undo logy (zotavení, rollback), datový slovník (metadata o objektech), konfigurace db
 
 ## Indexy a speciální uložení
 
@@ -39,7 +38,6 @@ FYZICKY:  datový soubor → OS bloky
 
 ### ROWID
 - každý řádek v heapu má ROWID = jeho fyzická adresa `<segment, soubor, blok, řádek>` (viz "z ceho se sklada db")
-- podle ROWID se na řádek skočí přímo
 - může se měnit (přesun, reorganizace) => v aplikaci se nepoužívá, identitu řádku drží PK
 
 ### Proč indexy a obecně o nich
@@ -52,6 +50,14 @@ FYZICKY:  datový soubor → OS bloky
 - cena: SELECT rychlejší, DML pomalejší (každý INSERT/UPDATE/DELETE upraví i indexy), zabira místo na disku
 
 ### B-strom (B*-tree)
+(nestiham napsat, jenom nakreslit diagram stromu)
+[ptr    klic     ptr        klic       ptr]
+|                |                       \
+|                |                        \
+[...]            [ptr klic ptr klic ptr]    [...]
+                 /                     \
+                /                       \
+         [ROWID, klic] <-> (propojene)  [ROWID, klic]
 - strom: kořen → vnitřní uzly → listy, vyvážený
 - každý uzel = jeden DB blok, takže jeden krok stromem = jedno čtení z disku
 - vnitřní uzel (i kořen) má ~100 ukazatelů na potomky a mezi nimi oddělující klíče => každý potomek odpovídá intervalu klíčů
@@ -90,6 +96,8 @@ titul3          0     0     1     0
 ### Další optimalizace (shrnutí)
 - sleduji frekventované SQL a ladím je => indexy, IOT/cluster, materializované pohledy (fyzicky uložený výsledek dotazu), redundance (denormalizace), partitions (dělené tabulky), distribuované DB
 - ladění jednoho serveru: systémové zdroje (paměť: velikost a struktura), konfigurace serveru (disky, parametry DB, zálohování)
+
+- k DB patří i řídicí soubor (metadata o souborech DB), redo/undo logy (zotavení, rollback), datový slovník (metadata o objektech), konfigurace db
 
 ## Doplňující otázky
 1. *Proč bitmapový index zpomaluje DML?* (změna zamkne úsek bitmapy, souběžné zápisy se blokují)
