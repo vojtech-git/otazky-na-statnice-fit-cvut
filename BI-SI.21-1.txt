@@ -1,32 +1,16 @@
 BI-SI.21-1;3 úrovně pohledu na data (konceptuální, implementační, fyzická). Struktury pro ukládání dat v relačních databázích s ohledem na rychlý přístup k nim (speciální způsoby uložení, indexy apod.);BI-DBS.21
 
-# Tři úrovně pohledu
-- každá úroveň má své odborníky
-- konceptuální: modeluje realitu (ER, UML), nezávislé na technologii
-- logická (implementační): konstrukty konkrétního DB modelu
-- fyzická: uložení dat (soubory, bloky, indexy)
-- změna nižší úrovně neovlivní vyšší:
-  - fyzická → logická: index, přesun souborů nezmění tabulky ani SQL, jen rychlost
-  - logická → konceptuální: jiný model/DBMS nezmění ER návrh, ale dotazy se musí přepsat
-
-# Konceptuální úroveň
-- ER
-  - entitní typ, vztah, atribut (doména, povinnost, identifikátor), integritní omezení
-  - kardinalita 1:1, 1:N, M:N; parcialita povinná/nepovinná
-  - slabá entita (identifikace vztahem); M:N → vztahová entita (nese atributy vztahu)
-  - role/specializace, ISA, rekurzivní vztah
-- UML
-  - mirne se lisi od ER (Entita x Trida)
-  - umoznuje vetsi konceptualnu detail
-  - slozitejsi transformace na DB schema
-  
-# Logická (implementační) úroveň
-
-- relační: relace = množina n-tic, atomické hodnoty (1NF), PK, FK, SQL (neprocedurální), nezávislé na fyzickém uložení; IO deklarativně (PK, FK, UK, NOT NULL, CHECK), jinak trigger
-  - často vyhrává: univerzální, ověřený, dost vývojářů; pro objektové aplikace ORM
-- síťový: záznamy + c-množiny (vlastník–členové, 1:N) = orientovaný graf; M:N přes spojovací záznam; dotazování navigační (najdi prvního člena, následníka, vlastníka); vhodný pro pevně známé cesty, dnes historický
-- grafový: uzly + hrany s vlastnostmi (Cypher); vhodný pro sítě vztahů, hledání cest
-- NoSQL: dokument, klíč–hodnota, sloupce; BASE, horizontální škálování; vhodný pro velká data
+Konceptuální
+- zabývá se modelováním reality
+- pro společné chápaní zadaní mezi zákazníkem a odborníkem
+- snaží se nebýt ovlivněna budoucími prostředky řešení
+- ER model, UML Class Diagram, OntoUML
+Databázová
+- Vztahuje se ke konkrétnímu databázovému modelu a používá jeho konstrukční dotazovací a manipulační prostředky (DDL, DML, DQL...)
+- relační, objektová, grafová, XML...
+Fyzická
+- jde o fyzické uložení dat a optimalizaci
+- soubor, indexy, clustery, ...
 
 ## Fyzická úroveň (Oracle)
 
