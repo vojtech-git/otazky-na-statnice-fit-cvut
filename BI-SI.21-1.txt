@@ -75,13 +75,13 @@ FYZICKY:  datový soubor → OS bloky
 - vhodný: vysoká selektivita (PK, UK, rodné číslo), OLTP; nevhodný pro sloupce s pár hodnotami
 
 ### Bitmapový index
-- pro **každou různou hodnotu** sloupce jedno bitové pole, **1 bit na řádek tabulky**: 1 = řádek tuto hodnotu má
-```
+- pro každou různou hodnotu sloupce jedno bitové pole, 1 bit na řádek tabulky: 1 = řádek tuto hodnotu má
+
 rok_vyroby:    2001  2002  2003  2004
 titul1          1     0     0     0
 titul2          0     1     0     0
 titul3          0     0     1     0
-```
+
 - `WHERE rok = 2003` => vezmu bitmapu 2003, pozice jedniček => ROWID řádků
 - podmínky muzu kombinovat bitovými operacemi AND / OR / NOT (IN = OR) ještě před čtením tabulky
 - vhodný: nízká selektivita (pohlaví, okres, stav), datové sklady (DSS/OLAP, málo změn
@@ -94,7 +94,7 @@ titul3          0     0     1     0
 | nasazení | OLTP | DSS/OLAP |
 
 ### Speciální způsoby uložení
-- **IOT (indexově organizovaná tabulka)**: celé řádky jsou uložené přímo v listech B-stromu (seřazené podle PK), samostatný heap neexistuje
+- IOT (indexově organizovaná tabulka): celé řádky jsou uložené přímo v listech B-stromu (seřazené podle PK), samostatný heap neexistuje
   - rychlejší přístup přes PK (jeden krok místo index => ROWID => tabulka)
   - ale data jdou seřadit jen jedním způsobem
 - cluster (shluk) = řádky více tabulek se stejnou hodnotou klíče (např. titul a jeho kopie) uložené fyzicky pohromadě
