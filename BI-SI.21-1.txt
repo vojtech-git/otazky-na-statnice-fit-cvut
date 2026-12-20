@@ -50,7 +50,6 @@ FYZICKY:  datový soubor → OS bloky
 - cena: SELECT rychlejší, DML pomalejší (každý INSERT/UPDATE/DELETE upraví i indexy), zabira místo na disku
 
 ### B-strom (B*-tree)
-(nestiham napsat, jenom nakreslit diagram stromu)
 [ptr    klic     ptr        klic       ptr]
 |                |                       \
 |                |                        \
@@ -58,32 +57,28 @@ FYZICKY:  datový soubor → OS bloky
                  /                     \
                 /                       \
          [ROWID, klic] <-> (propojene)  [ROWID, klic]
+- vhodný: vysoká selektivita (PK, UK, rodné číslo), OLTP (Online Transaction Processing), nevhodný pro sloupce s pár hodnotami
+
+(nestiham napsat, jenom nakreslit diagram stromu)
 - strom: kořen → vnitřní uzly → listy, vyvážený
 - každý uzel = jeden DB blok, takže jeden krok stromem = jedno čtení z disku
 - vnitřní uzel (i kořen) má ~100 ukazatelů na potomky a mezi nimi oddělující klíče => každý potomek odpovídá intervalu klíčů
 - list obsahuje (klíč, ROWID)
 - listy jsou propojené => rychlé načtení rozmezí klíčů (BETWEEN) a výsledek už seřazený
 - hloubka obvykle < 4 (~100³ ≈ 10⁶ klíčů) => hledání = 3–4 bloky indexu + 1 blok tabulky (malo cteni z disku) => rychlost O(log n)
-- vhodný: vysoká selektivita (PK, UK, rodné číslo), OLTP (Online Transaction Processing), nevhodný pro sloupce s pár hodnotami
 
 ### Bitmapový index
-- pro každou různou hodnotu sloupce jedno bitové pole, 1 bit na řádek tabulky: 1 = řádek tuto hodnotu má
 
 rok_vyroby:    2001  2002  2003  2004
 titul1          1     0     0     0
 titul2          0     1     0     0
 titul3          0     0     1     0
-
 - `WHERE rok = 2003` => vezmu bitmapu 2003, pozice jedniček => ROWID řádků
-- podmínky muzu kombinovat bitovými operacemi AND / OR / NOT (IN = OR) ještě před čtením tabulky
 - vhodný: nízká selektivita (pohlaví, okres, stav), datové sklady (DSS/OLAP, málo změn)
 - DML velmi drahé
 
-| | B-strom | Bitmapa |
-|---|---|---|
-| selektivita | vysoká | nízká |
-| DML | levné | velmi drahé |
-| nasazení | OLTP | DSS/OLAP |
+(nestiham napsat)
+- podmínky muzu kombinovat bitovými operacemi AND / OR / NOT (IN = OR) ještě před čtením tabulky
 
 ### Speciální způsoby uložení
 - IOT (indexově organizovaná tabulka): celé řádky jsou uložené přímo v listech B-stromu (seřazené podle PK), samostatný heap neexistuje
