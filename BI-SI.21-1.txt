@@ -1,24 +1,24 @@
 BI-SI.21-1;3 úrovně pohledu na data (konceptuální, implementační, fyzická). Struktury pro ukládání dat v relačních databázích s ohledem na rychlý přístup k nim (speciální způsoby uložení, indexy apod.);BI-DBS.21
 
 # Konceptuální
-- zabývá se modelováním reality
-- pro společné chápaní zadaní mezi zákazníkem a odborníkem
+- komunikace zákazník - odborník
+- modelování relity
 - snaží se nebýt ovlivněna budoucími prostředky řešení
-- ER model, UML Class Diagram, OntoUML
+- ER model, UML Class Diagram, OntoUML...
 
 # Implementační
-- vztahuje se ke konkrétnímu databázovému modelu a používá jeho konstrukční dotazovací a manipulační prostředky (DDL, DML, DQL...)
+- vztahuje se ke konkrétnímu databázovému modelu a používá jeho DDL, DML, DQL... (konstrukční, dotazovací a manipulační prostředky)
 - relační, objektová, grafová, XML...
 
 # Fyzická
-- jde o fyzické uložení dat
-- soubor, indexy, clustery, ...
+- fyzické uložení dat
+- soubor, indexy, clustery...
 
 - vrstvy jsou na sobe nezavisle, nizsi uroven muzeme vymenit bez zmeny vyssi urovne
 
-## Fyzická úroveň (Oracle)
+# Fyzická úroveň (Oracle)
 
-### Z ceho se sklada DB?
+## Z ceho se sklada DB?
 → = 1:N
 LOGICKY:  tabulkový prostor → segment → extent → blok → řádek
             ↓
@@ -26,30 +26,29 @@ FYZICKY:  datový soubor → OS bloky
 
 (nestihnu napsat, jenom nakreslit diagram ^)
 - datovy soubor = fyzicke misto na ukladani dat na disku (opravodvy soubor)
-- tabulkový prostor = logický kontejner (lepsi slovo?) složený z datových souborů fyzicky, logicky obsahuje segmenty
+- tabulkový prostor = logický kontejner složený z datových souborů fyzicky, logicky obsahuje segmenty
 - segment je db objekt ktery potrebuje nejake misto na disku (napriklad tabulka nebo index)
 - segment se nacita po db blocich (nejmensi jednota se kterou db pracuje), db bloky obsahuji radky (nase data)
 
-## Indexy a speciální uložení
+## Tabulka = heap
+- základní uložení tabulky = heap = řádky v blocích bez daného pořadí
+- hledání radku v heapu => full table scan => O(n) (proto potrebujeme index)
 
-### Tabulka = heap
-- základní uložení tabulky: HEAP = řádky v blocích bez daného pořadí, nový řádek se vloží tam, kde je místo
-- hledání radku podle sloupce bez další struktury => full table scan => čtu blok po bloku celý segment tabulky, O(n) (proto potrebujeme index)
-
-### ROWID
-- každý řádek v heapu má ROWID = jeho fyzická adresa `<segment, soubor, blok, řádek>` (viz "z ceho se sklada db")
+## ROWID
+- fyzická adresa radku v heapu `<segment, soubor, blok, řádek>` (viz "z ceho se sklada db")
 - může se měnit (přesun, reorganizace) => v aplikaci se nepoužívá, identitu řádku drží PK
 
-### Proč indexy a obecně o nich
+## Index
 
 - klíč indexu = sloupce z originalni tabulky podle kterych chci efektivne vyhledavat
   - jednoduchý/složený (jmeno / jmeno + prijmeni), unikátní/neunikátní (id_user / gender_user (jeden klic pak ukazuje na vice rowid))
-- index = pomocná (sekundární) struktura: obsahuje dvojice (hodnota klíče - ROWID), leží mimo tabulku, má vlastní segment
-- hledám v indexu, pak podle ROWID skočím rovnou do bloku tabulky; místo O(n) mám O(log n)
-- selektivita = počet různých hodnot / počet řádků (vysoká napr: PK; nízká napr: pohlaví)
-- cena: SELECT rychlejší, DML pomalejší (každý INSERT/UPDATE/DELETE upraví i indexy), zabira místo na disku
+- index leží mimo tabulku (má vlastní segment)
+- obsahuje dvojice (hodnota klíče - ROWID)
+- index => ROWID => tabulka (segment, blok, radek) => O(log n) (nebo proste lepsi nez O(n))
+- selektivita = počet různých hodnot / počet řádků (vysoká napr: PK, nízká napr: pohlaví)
+- SELECT rychlejší, DML pomalejší, zabira místo na disku
 
-### B-strom (B*-tree)
+## B-strom (B*-tree)
 [ptr    klic     ptr        klic       ptr]
 |                |                       \
 |                |                        \
@@ -57,41 +56,36 @@ FYZICKY:  datový soubor → OS bloky
                  /                     \
                 /                       \
          [ROWID, klic] <-> (propojene)  [ROWID, klic]
+         
 - vhodný: vysoká selektivita (PK, UK, rodné číslo), OLTP (Online Transaction Processing), nevhodný pro sloupce s pár hodnotami
+- listy jsou propojené => rychlé načtení rozmezí klíčů (BETWEEN) => výsledek seřazený
 
-(nestiham napsat, jenom nakreslit diagram stromu)
-- strom: kořen → vnitřní uzly → listy, vyvážený
-- každý uzel = jeden DB blok, takže jeden krok stromem = jedno čtení z disku
-- vnitřní uzel (i kořen) má ~100 ukazatelů na potomky a mezi nimi oddělující klíče => každý potomek odpovídá intervalu klíčů
-- list obsahuje (klíč, ROWID)
-- listy jsou propojené => rychlé načtení rozmezí klíčů (BETWEEN) a výsledek už seřazený
-- hloubka obvykle < 4 (~100³ ≈ 10⁶ klíčů) => hledání = 3–4 bloky indexu + 1 blok tabulky (malo cteni z disku) => rychlost O(log n)
-
-### Bitmapový index
+## Bitmapový index
 
 rok_vyroby:    2001  2002  2003  2004
 titul1          1     0     0     0
 titul2          0     1     0     0
 titul3          0     0     1     0
+
 - `WHERE rok = 2003` => vezmu bitmapu 2003, pozice jedniček => ROWID řádků
 - vhodný: nízká selektivita (pohlaví, okres, stav), datové sklady (DSS/OLAP, málo změn)
 - DML velmi drahé
+- podmínky AND, OR... muzu kombinovat uz v indexu
 
-(nestiham napsat)
-- podmínky muzu kombinovat bitovými operacemi AND / OR / NOT (IN = OR) ještě před čtením tabulky
-
-### Speciální způsoby uložení
-- IOT (indexově organizovaná tabulka): celé řádky jsou uložené přímo v listech B-stromu (seřazené podle PK), samostatný heap neexistuje
-  - rychlejší přístup přes PK (jeden krok místo index => ROWID => tabulka)
-  - ale data jdou seřadit jen jedním způsobem
-- cluster (shluk) = řádky více tabulek se stejnou hodnotou klíče (např. titul a jeho kopie) uložené fyzicky pohromadě
-  - join je „hotový“ už v uložení
+## Speciální způsoby uložení
+- IOT (indexově organizovaná tabulka)
+  - radky tabulky jsou primo v indexu, heap neexistuje
+  - rychlejsi cteni ale data jdou seřadit jen jedním způsobem
+- cluster (shluk)
+  - řádky více tabulek se stejnou hodnotou klíče uložené fyzicky pohromadě
+  - „hotový“ join
   - problém: různé počty záznamů ve skupině (nektere jsou obrovske nektere moc male)
 
-### Další optimalizace (shrnutí)
+## Další optimalizace (shrnutí)
 - sleduji frekventované SQL a ladím je => indexy, IOT/cluster, materializované pohledy (fyzicky uložený výsledek dotazu), redundance (denormalizace), partitions (dělené tabulky), distribuované DB
 - ladění jednoho serveru: systémové zdroje (paměť: velikost a struktura), konfigurace serveru (disky, parametry DB, zálohování)
 
+## funfacts
 - k DB patří i řídicí soubor (metadata o souborech DB), redo/undo logy (zotavení, rollback), datový slovník (metadata o objektech), konfigurace db
 
 ## Doplňující otázky
