@@ -5,7 +5,7 @@ Konceptuální
 - pro společné chápaní zadaní mezi zákazníkem a odborníkem
 - snaží se nebýt ovlivněna budoucími prostředky řešení
 - ER model, UML Class Diagram, OntoUML
-Databázová
+Implementační
 - Vztahuje se ke konkrétnímu databázovému modelu a používá jeho konstrukční dotazovací a manipulační prostředky (DDL, DML, DQL...)
 - relační, objektová, grafová, XML...
 Fyzická
