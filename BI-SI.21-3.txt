@@ -14,12 +14,12 @@ Normalizace je odstraňuje dekompozicí relace.
   omezení (plyne z pravidel zadání, ne z dat).
 - Armstrong: triviální (Y ⊆ X => X -> Y), tranzitivita (X->Y, Y->Z =>
   X->Z), kompozice (X->Y, X->Z => X->YZ), dekompozice pravé strany.
-- Uzávěr množiny FZ F+: všechny FZ odvoditelné z F.
+- Uzávěr množiny FZ F+: všechny FZ odvoditelné z F armstrong. pravidly.
 - Uzávěr atributů X+: X, pak opakovaně přidávám pravé strany FZ, jejichž
   levá strana už je v X+. X -> Y platí <=> Y ⊆ X+.
 - Funkční ekvivalence X <-> Y: platí X -> Y i Y -> X.
 - Klíč: K+ = A a žádná vlastní podmnožina K to nesplňuje. Hledání:
-  atributy nikdy vpravo jsou v každém klíči; spočítám jejich uzávěr,
+  atributy nikdy vpravo jsou v každém klíči, spočítám jejich uzávěr,
   pokud není celé A, přidávám atributy, pak ověřím minimalitu.
 - Nadklíč: X+ = A (bez minimality). Podklíč: podmnožina klíče.
   Klíčový atribut: patří do nějakého klíče; neklíčový: do žádného.
