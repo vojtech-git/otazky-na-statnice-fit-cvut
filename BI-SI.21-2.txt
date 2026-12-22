@@ -14,7 +14,7 @@ NOT NULL, UNIQUE, FOREIGN KEY, PRIMARY KEY, CHECK
 # 1:1
 
 ## a) Auto ma prave jednoho ridice, ridic ma prave jedno auto
-- AB(#id_a, *x, id_b, *y), AB[id_b] U 
+- AB(#id_a, *x, *id_b, *y), AB[id_b] U 
 
 ## b) Auto ma prave jednoho ridice, ridic ma nejvice jedno auto
 - A(#id_a), B(#id_b, *id_a), B[id_a] ⊆ A[id_a], B[id_a] U
