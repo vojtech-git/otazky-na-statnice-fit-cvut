@@ -2,7 +2,7 @@
 
 Cíl: konceptuální model (ER/UML) → tabulky + IO (PK, UNIQUE, NOT NULL, FK, CHECK).
 
-Značení: # = PK (na papíře podtrhni), \* = NOT NULL, ⊆ = cizí klíč. V SQL: NN = NOT NULL, U = UNIQUE, REF = REFERENCES (u zkoušky tuto legendu napiš).
+Značení: # = PK (na papíře podtrhni), \* = NOT NULL, ⊆ = cizí klíč. V SQL: NN = NOT NULL, U = UNIQUE, REF = REFERENCES
 
 ## 1. Vzorový CREATE TABLE a pravidla
 
