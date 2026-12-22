@@ -65,9 +65,10 @@ CHECK(
 
 - tady asi vhodny jeste doplnit priklad s pivo -> ipa, lager
 
-## 8. Ztráta informace a smyčky
+## 8. Ztráta informace
 
-- Deklarativně obvykle nezajistíme povinnost na straně „1“ a u M:N, (výlučnost a ISA přes více tabulek. Řešení: trigger, aplikace.) -> nechapu
+- Deklarativně nezajistíme povinnost na straně „1“ u 1:N a u M:N
+- ISA ve více tabulkách: nic nebrání osobě být v obou podtypech nebo v žádném a stejny problem je i vylucneho vztahu (je to vlastne to stejny jenom neni disjoint a complete)
 
 # 9. Smyčka
 - Smyčka = více cest mezi entitami
