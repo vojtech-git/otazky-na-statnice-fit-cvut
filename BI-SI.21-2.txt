@@ -11,6 +11,11 @@ NOT NULL, UNIQUE, FOREIGN KEY, PRIMARY KEY, CHECK
   - UNIQUE: A[a] U
   - CHECK: check(...)
 
+# Slabá entita
+- PK = klíč vlastníka + vlastní atribut
+- kopie(#id_f, #id_k), kopie[id_f] ⊆ film[id_f]
+- vypujcka(#id_f, #id_k, #od), vypujcka[id_f,id_k] ⊆ kopie[id_f,id_k]
+
 # 1:1
 
 ## a) Auto ma prave jednoho ridice, ridic ma prave jedno auto
