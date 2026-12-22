@@ -1,35 +1,27 @@
 BI-SI.21-2;Transformace konceptuálního schématu (v ER nebo jiné notaci) na relační.;BI-DBS.21
 
-Značení: # = PK (na papíře podtrhni), \* = NOT NULL, ⊆ = cizí klíč. V SQL: NN = NOT NULL, U = UNIQUE, REF = REFERENCES
+# IO SQL
+NOT NULL, UNIQUE, FOREIGN KEY, PRIMARY KEY, CHECK
+# IO RA
+- v zapisu tabulky:
+  - PRIMARY KEY: A(#a) (podtrzeni)
+  - FOREIGN KEY: A[a] ⊆ B[a]
+  - NOT NULL: A(*a)
+- mimo zapis tabulky:
+  - UNIQUE: A[a] U
+  - CHECK: check(...)
 
-## 1. Vzorový CREATE TABLE a pravidla
+# 1:1
 
-
-CREATE TABLE vuz(
-  spz VARCHAR(10),
-  vin VARCHAR(17) NN,
-  id_zam INT NN,
-  CONSTRAINT vuz_pk PRIMARY KEY(spz),
-  CONSTRAINT vuz_uk UNIQUE(vin),
-  CONSTRAINT vuz_fk FOREIGN KEY(id_zam)
-    REFERENCES zamestnanec ON DELETE CASCADE); (tohle proc?)
-
-
-- U řídí kardinalitu (1:1 × 1:N), NN povinnost. Alternativní klíč = U + NN.
-
-## 2. Vztah 1:1
-
-a) Povinný oboustranně: jedna tabulka
-
-
-AB(#id_a, *x, *id_b, *y)        id_b INT NN U (tohle nejde zapsat uz v predchozim statementu?)
+## Povinný oboustranně
+AB(#id_a, *x, id_b, *y)        id_b NN U (tohle nejde zapsat uz v predchozim statementu?)
 
 
 b) A nepovinný, B povinný: FK v B
 
 
-A(#id_a), B(#id_b, *id_a), B[id_a] ⊆ A[id_a]
-id_a INT NN U REF A (tohle proc?)
+A(#id_a), B(#id_b, *id_a), B[id_a] ⊆ A[id_a],
+B[id_a] U
 
 
 c) Oba nepovinné: jako b) bez NN, nebo vztahová tabulka
