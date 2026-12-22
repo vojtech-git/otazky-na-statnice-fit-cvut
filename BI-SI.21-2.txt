@@ -14,12 +14,10 @@ NOT NULL, UNIQUE, FOREIGN KEY, PRIMARY KEY, CHECK
 # 1:1
 
 ## Povinný oboustranně
-AB(#id_a, *x, id_b, *y)        id_b NN U (tohle nejde zapsat uz v predchozim statementu?)
+AB(#id_a, *x, id_b, *y), AB[id_b] U 
 
 
 b) A nepovinný, B povinný: FK v B
-
-
 A(#id_a), B(#id_b, *id_a), B[id_a] ⊆ A[id_a],
 B[id_a] U
 
