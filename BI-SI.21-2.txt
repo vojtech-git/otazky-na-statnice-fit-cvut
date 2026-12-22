@@ -13,69 +13,55 @@ NOT NULL, UNIQUE, FOREIGN KEY, PRIMARY KEY, CHECK
 
 # 1:1
 
-## Povinný oboustranně
-AB(#id_a, *x, id_b, *y), AB[id_b] U 
+## a) Auto ma prave jednoho ridice, ridic ma prave jedno auto
+- AB(#id_a, *x, id_b, *y), AB[id_b] U 
 
+## b) Auto ma prave jednoho ridice, ridic ma nejvice jedno auto
+- A(#id_a), B(#id_b, *id_a), B[id_a] ⊆ A[id_a], B[id_a] U
 
-b) A nepovinný, B povinný: FK v B
-A(#id_a), B(#id_b, *id_a), B[id_a] ⊆ A[id_a],
-B[id_a] U
+## c) Auto muze mit nejvice jednoho ridice, ridic muze mit nejvice jedno auto 
+- jako b) bez * na B[id_a]
+- nebo AB(#id_a, *id_b), AB[id_b] U, 2x FK => Tabulka navíc: žádné NULL, ale víc JOINů
 
+# 1:N
 
-c) Oba nepovinné: jako b) bez NN, nebo vztahová tabulka
+## a) Auto ma prave jednoho ridice, ridic ma 0..n aut
+- A(#id_a), B(#id_b, *id_a), B[id_a] ⊆ A[id_a]
 
+## b) Auto ma nejvice jednoho ridice, ridic ma 0..n aut
+- jako a) bez NN
+- nebo AB(#id_b, *id_a) <- vyhody nevyhody?
 
-AB(#id_a, *id_b)    id_b U NN, 2x FK
+# M:N
+- AB(#id_a, #id_b, z), AB[id_a] ⊆ A[id_a], AB[id_b] ⊆ B[id_b]
+- PRIMARY KEY(id_a,id_b) !cele primary key, ne pojednom!
+- z = atribut vztahu. Opakování dvojice → dekompozice na entitu: vlastní ID (kratší FK; duplicity hlídá U), nebo slabá s PK(id\_a,id\_b,datum).
 
-
-Tabulka navíc: žádné NULL, ale víc JOINů.
-
-## 3. Vztah 1:N
-
-
-P(#id_p), C(#id_c, *id_p), C[id_p] ⊆ P[id_p]
-id_p INT NN REF P
-
-
-Nepovinné: bez NN, nebo CP(#id\_c, \*id\_p). Povinnost na straně „1“ se ztrácí.
-
-## 4. Vztah M:N
-
-
-AB(#id_a, #id_b, z), AB[id_a] ⊆ A[id_a], AB[id_b] ⊆ B[id_b]
-PRIMARY KEY(id_a,id_b), id_a REF A, id_b REF B
-
-
-z = atribut vztahu. Opakování dvojice → dekompozice na entitu: vlastní ID (kratší FK; duplicity hlídá U), nebo slabá s PK(id\_a,id\_b,datum).
-
-## 5. Rekurze
-
-
+# Rekurze
 osoba(#id, manager_id), osoba[manager_id] ⊆ osoba[id]
-manager_id INT REF osoba
 
+# ISA
 
-## 6. ISA (disjoint, complete)
+## a)
+- O(#id, *typ, a, b) CHECK((typ='A' AND a IS NOT NULL AND b IS NULL) OR (typ='B' AND b IS NOT NULL AND a IS NULL))
+- bez JOINů, snadná kontrola ale hodně NULL.
+      
+## b)
+- O(#id), A(#id,*a), B(#id,*b), A[id] ⊆ O[id], B[id] ⊆ O[id]
+- málo NULL, snadné odkazy ale JOINy, kontrola triggerem.
 
-
-1) O(#id, *typ, a, b)
-   CHECK((typ='A' AND a IS NOT NULL AND b IS NULL)
-      OR (typ='B' AND b IS NOT NULL AND a IS NULL))
-2) O(#id), A(#id,*a), B(#id,*b); A[id], B[id] ⊆ O[id]
-   id INT PRIMARY KEY REF O
-3) A(#id,*spol,*a), B(#id,*spol,*b)
-
-
-- 1: bez JOINů, snadná kontrola; hodně NULL.
-- 2: málo NULL, snadné odkazy; JOINy, kontrola triggerem.
-- 3: bez JOINu s nadtypem; UNION, chybí společný cíl FK.
+## c)
+- A(#id,*spol,*a), B(#id,*spol,*b)
+- bez JOINu s nadtypem ale UNION, chybí společný cíl FK.
 
 ## 7. Výlučný vztah (oblouk)
 
-
-platba(#id, id_os, id_fi) + 2x FK
-CHECK((id_os IS NULL AND id_fi IS NOT NULL)
-   OR (id_os IS NOT NULL AND id_fi IS NULL))
+- platba(#id, id_os, id_fi),
+platba[id_os] ⊆ os[id_is],
+platba[id_fi] ⊆ fi[id_fi]
+CHECK(
+  (id_os IS NULL AND id_fi IS NOT NULL) OR
+  (id_os IS NOT NULL AND id_fi IS NULL))
 
 
 (FK v různých tabulkách → trigger.) -> nechapu
