@@ -1,6 +1,4 @@
-# Státnice A4: transformace konceptuálního schématu na relační
-
-Cíl: konceptuální model (ER/UML) → tabulky + IO (PK, UNIQUE, NOT NULL, FK, CHECK).
+BI-SI.21-2;Transformace konceptuálního schématu (v ER nebo jiné notaci) na relační.;BI-DBS.21
 
 Značení: # = PK (na papíře podtrhni), \* = NOT NULL, ⊆ = cizí klíč. V SQL: NN = NOT NULL, U = UNIQUE, REF = REFERENCES
 
@@ -95,7 +93,13 @@ CHECK((id_os IS NULL AND id_fi IS NOT NULL)
 ## 8. Ztráta informace a smyčky
 
 - Deklarativně obvykle nezajistíme povinnost na straně „1“ a u M:N, (výlučnost a ISA přes více tabulek. Řešení: trigger, aplikace.) -> nechapu
-- Smyčka = více cest mezi entitami. OK, když mají různý význam (krmí × sponzoruje). Jinak hrozí nekonzistence → další IO.
 
-# Poznamky
-Potrebuju vysvetlit co dela ON DELETE?
+# 9. Smyčka
+- Smyčka = více cest mezi entitami
+- Muze byt ok ale pozor na nekonzistence
+
+Employee -> Project -> Deptartment
+|                         ^
+---------------------------
+
+- Emp je ve dvou department najednou (jendo pres projekt jedno primo) -> potreba dalsi IO
