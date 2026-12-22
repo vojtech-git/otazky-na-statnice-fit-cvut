@@ -57,7 +57,7 @@ osoba(#id, manager_id), osoba[manager_id] ⊆ osoba[id]
 ## 7. Výlučný vztah (oblouk)
 
 - platba(#id, id_os, id_fi),
-platba[id_os] ⊆ os[id_is],
+platba[id_os] ⊆ os[id_os],
 platba[id_fi] ⊆ fi[id_fi]
 CHECK(
   (id_os IS NULL AND id_fi IS NOT NULL) OR
