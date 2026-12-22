@@ -78,4 +78,4 @@ Employee -> Project -> Deptartment
 |                         ^
 ---------------------------
 
-- Emp je ve dvou department najednou (jendo pres projekt jedno primo) -> potreba dalsi IO
+- projekt může patřit jinému oddělení než zaměstnanec; pokud to je zakázáno, je nutné další IO
