@@ -63,8 +63,7 @@ CHECK(
   (id_os IS NULL AND id_fi IS NOT NULL) OR
   (id_os IS NOT NULL AND id_fi IS NULL))
 
-
-(FK v různých tabulkách → trigger.) -> nechapu
+- tady asi vhodny jeste doplnit priklad s pivo -> ipa, lager
 
 ## 8. Ztráta informace a smyčky
 
