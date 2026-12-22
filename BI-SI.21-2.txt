@@ -90,11 +90,11 @@ CHECK((id_os IS NULL AND id_fi IS NOT NULL)
    OR (id_os IS NOT NULL AND id_fi IS NULL))
 
 
-FK v různých tabulkách → trigger.
+(FK v různých tabulkách → trigger.) -> nechapu
 
 ## 8. Ztráta informace a smyčky
 
-- Deklarativně obvykle nezajistíme povinnost na straně „1“ a u M:N, výlučnost a ISA přes více tabulek. Řešení: trigger, aplikace.
+- Deklarativně obvykle nezajistíme povinnost na straně „1“ a u M:N, (výlučnost a ISA přes více tabulek. Řešení: trigger, aplikace.) -> nechapu
 - Smyčka = více cest mezi entitami. OK, když mají různý význam (krmí × sponzoruje). Jinak hrozí nekonzistence → další IO.
 
 # Poznamky
