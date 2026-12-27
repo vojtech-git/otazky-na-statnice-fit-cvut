@@ -1,0 +1,59 @@
+BI-SI.21-4;Pokročilé principy dotazování v SQL: agregace, vnější spojení, vnořené dotazy, všeobecná kvantifikace.;BI-DBS.21
+
+Schéma: kina(id_kina, nazev), zam(id_zam, id_kina, plat), filmy(id_filmu), predst(id_kina, id_filmu)
+
+# AGREGACE
+- COUNT, SUM, AVG, MIN, MAX počítají jednu hodnotu ze skupiny řádků
+- lze použít DISTINCT
+- COUNT(*) počítá řádky, ostatní ignorují NULL (COUNT(nazev) take ignoruje NULL radky!)
+- prázdný vstup: COUNT = 0, ostatní NULL (proto potreba COALESCE).
+
+- GROUP BY tvoří skupiny (nad kterymi se pocitaji agr. funkce) podle sloupcu se stejnou hodnotou v radcich
+- v SELECT smí být seskupovací (či na nich funkčně závislé) sloupce a agregace
+- WHERE filtruje řádky před seskupením, HAVING skupiny po něm
+
+- Pořadí: FROM -> WHERE -> GROUP BY -> HAVING -> SELECT (pokud definujeme alias v select muzemeho pouzit az v order by) -> ORDER BY
+
+# SPOJENÍ
+- vnitřní: jen dvojice splňující podmínku
+- vnější: LEFT/RIGHT/FULL JOIN zachová i nespárované řádky a doplní NULL
+
+SELECT k.nazev, COUNT(z.id_zam)   -- ne COUNT(*)
+FROM kina k LEFT JOIN zam z ON k.id_kina = z.id_kina
+GROUP BY k.id_kina, k.nazev;
+
+- semi-join: řádky s alespoň jedním partnerem (EXISTS)
+- anti-join: řádky bez partnera (NOT EXISTS)
+
+3. VNOŘENÉ DOTAZY
+- nevztažené: nezávisí na vnějším dotazu
+- vztažené: odkazují na něj, logicky se vyhodnotí pro každý řádek
+- mohou být v SELECT (jedna hodnota), FROM (tabulka), WHERE, HAVING.
+
+SELECT * FROM zam z
+WHERE plat > (SELECT AVG(plat) FROM zam x
+              WHERE x.id_kina = z.id_kina);
+
+# Operátory
+- =, IN, ANY, ALL, EXISTS.
+- nad prázdnou množinou: IN, ANY, EXISTS = FALSE; ALL = TRUE.
+- NULL: tříhodnotová logika (TRUE, FALSE, UNKNOWN).
+- NOT IN s NULL v množině nikdy není TRUE.
+
+# VŠEOBECNÁ KVANTIFIKACE
+- V SQL se obvykle vyjadřuje přes negaci: pro všechna x P(x) = neexistuje x, pro které neplatí P(x)
+- kina hrající všechny filmy = neexistuje film, který by nehrála:
+SELECT * FROM kina k WHERE NOT EXISTS (
+  SELECT 1 FROM filmy f WHERE NOT EXISTS (
+    SELECT 1 FROM predst p
+    WHERE p.id_kina = k.id_kina
+      AND p.id_filmu = f.id_filmu));
+
+- přes agregaci:
+SELECT id_kina FROM predst GROUP BY id_kina
+HAVING COUNT(DISTINCT id_filmu) =
+       (SELECT COUNT(*) FROM filmy);
+
+- bez filmů vrátí první dotaz všechna kina, druhý žádné
+- lze i množinovým rozdílem (EXCEPT): všechny filmy - filmy kina = prázdná množina
+- v relační algebře tomu odpovídá dělení.
