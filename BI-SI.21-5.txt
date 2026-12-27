@@ -26,7 +26,20 @@ BI-SI.21-5;Nástroje pro podporu tvorby softwarových produktů: Sledování chy
   - historie / verzovani
   - omezeni rizika 
   - podpora automatizace (pri push probehne pipeline)
+  
+# Centralni vs Distribuovane
 
+# Principy reseni spoluprace
+- mergin
+- locking
+
+# Branching workflow
+
+## git flow
+
+## github flow
+
+## gitlab flow
 
 # DEFINICE
 Systém pro správu úkolů eviduje práci a chyby: co se má udělat, kdo to udělá, do kdy a v jakém je to stavu. Systém pro správu verzí uchovává v repozitáři soubory i historii jejich změn. Oba řeší, že tým potřebuje společný a dohledatelný zdroj informací.
