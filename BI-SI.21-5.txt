@@ -5,6 +5,22 @@ BI-SI.21-5;Nástroje pro podporu tvorby softwarových produktů: Sledování chy
 # Wiki
 
 # Ukoly
+- Evidence, pridelovani, planovani, kontrola plneni
+- Ruzne nazvoslovi: bug, issue, ticket, task
+- Identifikace, Klasifikace, priorita, severita, cas a prubeh
+- informace o reprodukovatelnosti: OS, prohlizec, verze, postup reprodukce
+- Typický životní cyklus
+- Způsoby vyřešení
+- severita je funkci dopad jak moc to brani uzivateli v dokonceni jeho cile
+- priorita je business rozhodnuti o tom jak brzy se to musi vyresit
+
+# Nastroje na spolupraci a jejich funkce
+- github, gitlab, jira, redmine
+- milestone
+- issue board + stitky
+- time tracking
+
+# Source Controll Management (SCM) / Version Controll System (VCS)
 
 
 
