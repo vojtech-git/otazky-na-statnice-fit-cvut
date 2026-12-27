@@ -29,39 +29,37 @@ New (Nový) -> Assigned (Přiřazený) -> Resolved (Vyřešený) -> Closed (Uzav
 - způsoby vyřešení (resolution):
  - fixed (opraveno), invalid (neplatné hlášení), wontfix (nebude se opravovat), duplicate (duplicita)
 
-Způsoby vyřešení (resolution):
-- fixed (opraveno), invalid (neplatné hlášení), wontfix (nebude se opravovat), duplicate (duplicita).
+4. Praxe v GitLabu (dalsi nastroje spojene s tasky)
+- boardy: sloupce podle štítků
+- labels: dlasi deleni ukolu
+- milestones: seskupení úkolů do iterace/verze
+- time tracking: rychlé příkazy /estimate a /spend
+- grafy: burndown (zbývající práce), burnup (celkový rozsah vs. dokončeno -> odhalí scope creep).
+- propojení s kódem: odkaz v commit zprávě / MR (např. "Fix #121") (automaticky uzavře issue po začlenění do výchozí větve a zajistí dohledatelnost důvodu změny)
 
-4. PRAXE V GITLABU A VAZBA NA PLÁNOVÁNÍ
-- Boardy (nástěnky): sloupce podle štítků (labels), např. To Do, Doing, Review, Done.
-- Milníky (milestones): seskupení úkolů do iterace/verze.
-- Time tracking: rychlé příkazy /estimate (odhad) a /spend (vykázaný čas).
-- Grafy: burndown (zbývající práce), burnup (celkový rozsah vs. dokončeno -> odhalí scope creep).
-- Propojení s kódem: odkaz v commit zprávě / MR (např. "Fix #121") automaticky uzavře issue po začlenění do výchozí větve a zajistí dohledatelnost důvodu změny.
+5. Sprava Zdrojovych Kodu (SCM / VCS)
+- přínosy:
+ - bezpečné sdílení v týmu
+ - verzování a kompletní historie změn
+ - snížení rizika ztráty dat
+ - podpora automatizace (spusteni pipeline pri push)
 
-5. SPRÁVA ZDROJOVÝCH KÓDŮ (SCM / VCS)
-Přínosy:
-- Bezpečné sdílení v týmu bez přepisování souborů.
-- Verzování a kompletní historie změn (možnost návratu).
-- Snížení rizika ztráty dat (záloha ve vzdáleném repozitáři).
-- Podpora automatizace (CI/CD, code review, vazba na úkoly).
+# Typy SCM
+- centralizované (SVN, CVS, TFS VC): celá historie jen na centrálním serveru, lokálně pouze pracovní kopie. Závislost na síti, jediné místo selhání.
+- Distribuované (Git, Mercurial): každý vývojář má lokálně kompletní historii repozitáře. Rychlé lokální operace, sdílení přes remote.
 
-Typy SCM:
-- Centralizované (SVN, CVS, TFS VC): celá historie jen na centrálním serveru, lokálně pouze pracovní kopie. Závislost na síti, jediné místo selhání.
-- Distribuované (Git, Mercurial): každý vývojář má lokálně kompletní historii repozitáře. Rychlé lokální operace (commity, větve), sdílení přes remote.
+# Principy Souběžné Spolupráce
+- merge: pro textové/zdrojové soubory
+- locking: pro binární/netextové soubory
 
-Principy souběžné spolupráce:
-- Slučování (merge): pro textové/zdrojové soubory; souběžné úpravy se slučují (případně ruční řešení konfliktů).
-- Zamykání (locking): pro binární/netextové soubory (obrázky, modely), kde nelze dělat řádkový diff a merge. V jednu chvíli upravuje jen jeden člověk (SVN, v Gitu přes Git LFS).
-
-6. BRANCHING WORKFLOW
-Týmová dohoda o struktuře větví a způsobu slučování:
+# Branching Workflow
+- týmová dohoda o struktuře větví a způsobu slučování
 
 - Git Flow (vysoká komplexita, formální verzování / více verzí v produkci):
-  * Stálé větve: main/master (produkce + tagy verzí) a develop (integrace).
-  * Podpůrné: feature-* (z develop do develop), release-* (příprava vydání), hotfix-* (z main do main I do develop!).
+  - Stálé větve: main/master (produkce + tagy verzí) a develop (integrace).
+  - Podpůrné: feature-* (z develop do develop), release-* (příprava vydání), hotfix-* (z main do main i do develop!).
 - GitHub Flow (nízká komplexita, časté nasazování / webové služby):
-  * Stálá větev main/master vždy v nasaditelném stavu + krátkodobé feature větve (merge přes Pull Request a ihned deploy).
-  * Neřeší složitější řízení více prostředí ani údržbu více starších verzí.
+  - Stálá větev main/master vždy v nasaditelném stavu + krátkodobé feature větve (merge přes Pull Request a ihned deploy).
+  - Neřeší složitější řízení více prostředí ani údržbu více starších verzí.
 - GitLab Flow (střední komplexita, více prostředí):
-  * Rozšiřuje práci s větvemi o stabilní větve prostředí (např. testing, staging, production) pro řízenou propagaci změn.
+  - Rozšiřuje práci s větvemi o stabilní větve prostředí (např. testing, staging, production) pro řízenou propagaci změn.
