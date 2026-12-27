@@ -1,74 +1,64 @@
-BI-SI.21-5;Nástroje pro podporu tvorby softwarových produktů: Sledování chyb a správa úkolů (používané nástroje, typický životní cyklus úkolu/chyby), správa a sdílení zdrojových kódů (principy řešení spolupráce, hlavní přínosy, používané nástroje).;BI-IDO.21
+SDÍLENÍ INFORMACÍ, SPRÁVA ÚKOLŮ/CHYB A SPRÁVA ZDROJOVÝCH KÓDŮ (BI-SI.21-5)
 
-# Proc to resit
+# Motivace
+- pri vyvoji komunikuji ruzne role (zakaznik, vyvojar, tester) a je potreba omezovat nedorozumeni a nekonzistentni stav
 
 # Wiki
+- kontakty, pravidla kodu, architekura, slovnik domeny
+- markdown, html
 
-# Ukoly
-- Evidence, pridelovani, planovani, kontrola plneni
-- Ruzne nazvoslovi: bug, issue, ticket, task
-- Identifikace, Klasifikace, priorita, severita, cas a prubeh
-- informace o reprodukovatelnosti: OS, prohlizec, verze, postup reprodukce
-- Typický životní cyklus
-- Způsoby vyřešení
-- severita je funkci dopad jak moc to brani uzivateli v dokonceni jeho cile
-- priorita je business rozhodnuti o tom jak brzy se to musi vyresit
+# Issue Tracking
+- Účel (4 otázky): co dělat (evidence), kdo to udělá (přidělování), do kdy (plánování), kolik zbývá/je odvedeno (kontrola).
+- Názvosloví není sjednocené: ticket, issue, work item, bug, task.
+- Nástroje: GitLab, GutHub, Jira (moderní standardy), dále Redmine, Trac Tickets, Mantis, Bugzilla.
 
-# Nastroje na spolupraci a jejich funkce
-- github, gitlab, jira, redmine
-- milestone
-- issue board + stitky
-- time tracking
+Atributy položky:
+- Identifikace: ID (např. #123), název, popis, závislosti/vazby.
+- Klasifikace: typ (defect/bug, enhancement, task), milník (milestone).
+- Priorita vs. Severita:
+  * Severita = technický/funkční dopad na systém a funkčnost (např. pád aplikace vs. překlep).
+  * Priorita = organizační/byznysové pořadí a naléhavost opravy (nemusí se shodovat!).
+- Čas a stav: odhad pracnosti, vykázaný čas, aktuální stav, způsob vyřešení.
+- Specifika u chyb (bugů) a testů: prohlížeč, OS, verze aplikace, postup reprodukce, testovací scénář, prostředí.
 
-# Source Controll Management (SCM) / Version Controll System (VCS)
-- prinosy
-  - sdileni
-  - historie / verzovani
-  - omezeni rizika 
-  - podpora automatizace (pri push probehne pipeline)
-  
-# Centralni vs Distribuovane
+Typický životní cyklus:
+New (Nový) -> Assigned (Přiřazený) -> Resolved (Vyřešený) -> Closed (Uzavřený)
+                                         ^                        |
+                                         +--- Reopen (Znovuotevřený)
 
-# Principy reseni spoluprace
-- mergin
-- locking
+Způsoby vyřešení (resolution):
+- fixed (opraveno), invalid (neplatné hlášení), wontfix (nebude se opravovat), duplicate (duplicita).
 
-# Branching workflow
+4. PRAXE V GITLABU A VAZBA NA PLÁNOVÁNÍ
+- Boardy (nástěnky): sloupce podle štítků (labels), např. To Do, Doing, Review, Done.
+- Milníky (milestones): seskupení úkolů do iterace/verze.
+- Time tracking: rychlé příkazy /estimate (odhad) a /spend (vykázaný čas).
+- Grafy: burndown (zbývající práce), burnup (celkový rozsah vs. dokončeno -> odhalí scope creep).
+- Propojení s kódem: odkaz v commit zprávě / MR (např. "Fix #121") automaticky uzavře issue po začlenění do výchozí větve a zajistí dohledatelnost důvodu změny.
 
-## git flow
+5. SPRÁVA ZDROJOVÝCH KÓDŮ (SCM / VCS)
+Přínosy:
+- Bezpečné sdílení v týmu bez přepisování souborů.
+- Verzování a kompletní historie změn (možnost návratu).
+- Snížení rizika ztráty dat (záloha ve vzdáleném repozitáři).
+- Podpora automatizace (CI/CD, code review, vazba na úkoly).
 
-## github flow
+Typy SCM:
+- Centralizované (SVN, CVS, TFS VC): celá historie jen na centrálním serveru, lokálně pouze pracovní kopie. Závislost na síti, jediné místo selhání.
+- Distribuované (Git, Mercurial): každý vývojář má lokálně kompletní historii repozitáře. Rychlé lokální operace (commity, větve), sdílení přes remote.
 
-## gitlab flow
+Principy souběžné spolupráce:
+- Slučování (merge): pro textové/zdrojové soubory; souběžné úpravy se slučují (případně ruční řešení konfliktů).
+- Zamykání (locking): pro binární/netextové soubory (obrázky, modely), kde nelze dělat řádkový diff a merge. V jednu chvíli upravuje jen jeden člověk (SVN, v Gitu přes Git LFS).
 
-# DEFINICE
-Systém pro správu úkolů eviduje práci a chyby: co se má udělat, kdo to udělá, do kdy a v jakém je to stavu. Systém pro správu verzí uchovává v repozitáři soubory i historii jejich změn. Oba řeší, že tým potřebuje společný a dohledatelný zdroj informací.
+6. BRANCHING WORKFLOW
+Týmová dohoda o struktuře větví a způsobu slučování:
 
-# HLAVNÍ PRINCIPY
-
-Úkol (issue, ticket) má ID, popis, typ, prioritu, stav a odhad i vykázaný čas. Priorita říká, jak brzy úkol řešit, severita jak moc chyba dopadá na uživatele. U chyby je nutný postup reprodukce, verze a prostředí, protože co nelze zopakovat, to se těžko opravuje.
-
-Životní cyklus:
-
-New -> Assigned -> Resolved -> Closed
-        ^            ^ |
-        |            | V
-        --------Reopened
-
-Resolved znamená, že řešitel práci dokončil, Closed, že ji reportér potvrdil. Nesouhlasí-li, úkol znovu otevře. Způsob vyřešení: fixed, invalid, wontfix, duplicate.
-
-Nástroje: GitLab, JIRA, Redmine, Bugzilla, Mantis, Trac.
-
-Správa verzí přináší sdílení, návrat ke starším verzím a ochranu před ztrátou dat (díky vzdálenému repozitáři).
-- Centralizovaná (SVN, CVS): historie je jen na serveru, takže práce s ní vyžaduje připojení.
-- Distribuovaná (Git, Mercurial): každý klon má celou historii, většina operací funguje lokálně.
-
-Spolupráce:
-- Slučování: lidé pracují souběžně, překrývající se změny (konflikt) řeší člověk. Vhodné pro kód.
-- Zamykání: soubor upravuje jen jeden. Vhodné pro binární soubory, které nelze sloučit po částech (SVN, Git LFS).
-
-# SOUVISLOSTI
-Týmové workflow určuje práci s větvemi. Git Flow (main, develop, feature, release, hotfix) se hodí pro verzovaná vydání, ale je složitý. GitHub Flow (main a feature) je jednoduchý. GitLab Flow přidává větve pro prostředí. Před sloučením lze provést code review (merge/pull request).
-
-# PŘÍKLAD
-Zákazník nahlásí nefunkční platbu (úkol #121). Vývojář ji ve větvi opraví, commit označí "Fix #121" a po review ji sloučí. GitLab po začlenění do výchozí větve úkol zavře. Je tak dohledatelné, proč a jak se kód změnil.
+- Git Flow (vysoká komplexita, formální verzování / více verzí v produkci):
+  * Stálé větve: main/master (produkce + tagy verzí) a develop (integrace).
+  * Podpůrné: feature-* (z develop do develop), release-* (příprava vydání), hotfix-* (z main do main I do develop!).
+- GitHub Flow (nízká komplexita, časté nasazování / webové služby):
+  * Stálá větev main/master vždy v nasaditelném stavu + krátkodobé feature větve (merge přes Pull Request a ihned deploy).
+  * Neřeší složitější řízení více prostředí ani údržbu více starších verzí.
+- GitLab Flow (střední komplexita, více prostředí):
+  * Rozšiřuje práci s větvemi o stabilní větve prostředí (např. testing, staging, production) pro řízenou propagaci změn.
