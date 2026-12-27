@@ -21,7 +21,11 @@ BI-SI.21-5;Nástroje pro podporu tvorby softwarových produktů: Sledování chy
 - time tracking
 
 # Source Controll Management (SCM) / Version Controll System (VCS)
-
+- prinosy
+  - sdileni
+  - historie / verzovani
+  - omezeni rizika 
+  - podpora automatizace (pri push probehne pipeline)
 
 
 # DEFINICE
