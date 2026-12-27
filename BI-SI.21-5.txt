@@ -10,7 +10,8 @@ Systém pro správu úkolů eviduje práci a chyby: co se má udělat, kdo to ud
 Životní cyklus:
 
 New -> Assigned -> Resolved -> Closed
-        |            |
+        ^            ^ |
+        |            | V
         --------Reopened
 
 Resolved znamená, že řešitel práci dokončil, Closed, že ji reportér potvrdil. Nesouhlasí-li, úkol znovu otevře. Způsob vyřešení: fixed, invalid, wontfix, duplicate.
