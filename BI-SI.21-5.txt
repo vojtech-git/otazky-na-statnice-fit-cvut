@@ -1,5 +1,13 @@
 BI-SI.21-5;Nástroje pro podporu tvorby softwarových produktů: Sledování chyb a správa úkolů (používané nástroje, typický životní cyklus úkolu/chyby), správa a sdílení zdrojových kódů (principy řešení spolupráce, hlavní přínosy, používané nástroje).;BI-IDO.21
 
+# Proc to resit
+
+# Wiki
+
+# Ukoly
+
+
+
 # DEFINICE
 Systém pro správu úkolů eviduje práci a chyby: co se má udělat, kdo to udělá, do kdy a v jakém je to stavu. Systém pro správu verzí uchovává v repozitáři soubory i historii jejich změn. Oba řeší, že tým potřebuje společný a dohledatelný zdroj informací.
 
