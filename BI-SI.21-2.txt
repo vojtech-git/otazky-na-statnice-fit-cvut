@@ -10,12 +10,12 @@ NOT NULL, UNIQUE, FOREIGN KEY, PRIMARY KEY, CHECK
   - UNIQUE: A[a] U
   - FOREIGN KEY: A[a] ⊆ B[a]
   - CHECK: check(...)
-  
 
 # Slabá entita
 - PK = klíč vlastníka + vlastní atribut
 - kopie(#id_f, #id_k), kopie[id_f] ⊆ film[id_f]
 - vypujcka(#id_f, #id_k, #od), vypujcka[id_f,id_k] ⊆ kopie[id_f,id_k]
+- klice se siri db celé
 
 # 1:1
 
@@ -35,7 +35,7 @@ NOT NULL, UNIQUE, FOREIGN KEY, PRIMARY KEY, CHECK
 - A(#id_a), B(#id_b, *id_a), B[id_a] ⊆ A[id_a]
 
 ## b) Auto ma nejvice jednoho ridice, ridic ma 0..n aut
-- jako a) bez NN
+- jako a) bez *
 - nebo AB(#id_b, *id_a) <- vyhody nevyhody?
 
 # M:N
