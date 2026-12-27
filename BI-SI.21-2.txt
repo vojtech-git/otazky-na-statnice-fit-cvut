@@ -73,7 +73,7 @@ CHECK(
 
 ## 8. Ztráta informace
 
-- Deklarativně nezajistíme povinnost na straně „1“ u 1:N a u M:N
+- Deklarativně nezajistíme povinnost na straně „1“ u 1:N a u M:N <- (tohle lepe vysvetlit co znamena povinost na strane 1?)
 - ISA ve více tabulkách: nic nebrání osobě být v obou podtypech nebo v žádném a stejny problem je i vylucneho vztahu (je to vlastne to stejny jenom neni disjoint a complete)
 
 # 9. Smyčka
