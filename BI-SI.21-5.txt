@@ -1,4 +1,4 @@
-SDÍLENÍ INFORMACÍ, SPRÁVA ÚKOLŮ/CHYB A SPRÁVA ZDROJOVÝCH KÓDŮ (BI-SI.21-5)
+BI-SI.21-5;Nástroje pro podporu tvorby softwarových produktů: Sledování chyb a správa úkolů (používané nástroje, typický životní cyklus úkolu/chyby), správa a sdílení zdrojových kódů (principy řešení spolupráce, hlavní přínosy, používané nástroje).;BI-IDO.21
 
 # Motivace
 - pri vyvoji komunikuji ruzne role (zakaznik, vyvojar, tester) a je potreba omezovat nedorozumeni a nekonzistentni stav
@@ -8,36 +8,34 @@ SDÍLENÍ INFORMACÍ, SPRÁVA ÚKOLŮ/CHYB A SPRÁVA ZDROJOVÝCH KÓDŮ (BI-SI.2
 - markdown, html
 
 # Issue Tracking
-- Účel (4 otázky): co dělat (evidence), kdo to udělá (přidělování), do kdy (plánování), kolik zbývá/je odvedeno (kontrola).
-- Názvosloví není sjednocené: ticket, issue, work item, bug, task.
-- Nástroje: GitLab, GutHub, Jira (moderní standardy), dále Redmine, Trac Tickets, Mantis, Bugzilla.
+- učel (4 otázky): co dělat (evidence), kdo to udělá (přidělování), do kdy (plánování), kolik zbývá/je odvedeno (kontrola).
+- názvosloví není sjednocené: ticket, issue, work item, bug, task.
+- nástroje: GitLab, GutHub, Jira (moderní standardy), dále Redmine, Trac Tickets, Mantis, Bugzilla.
 
-- atributy položky:
- - Identifikace: ID (např. #123), název, popis, závislosti/vazby.
- - Klasifikace: typ (defect/bug, enhancement, task), milník (milestone).
- - Priorita vs. Severita:
-  - Severita = technický/funkční dopad na systém a funkčnost (např. pád aplikace vs. překlep).
-  - Priorita = organizační/byznysové pořadí a naléhavost opravy (nemusí se shodovat!).
-- Čas a stav: odhad pracnosti, vykázaný čas, aktuální stav, způsob vyřešení.
-- Specifika u chyb a testů: prohlížeč, OS, verze aplikace, postup reprodukce, prostředí.
+# Atributy Položky
+- identifikace: ID (např. #123), název, popis, závislosti/vazby
+- klasifikace: typ (defect/bug, enhancement, task), milník (milestone)
+- priorita vs. Severita:
+ - severita = technický/funkční dopad na systém a funkčnost (např. pád aplikace vs. překlep)
+ - priorita = organizační/byznysové pořadí a naléhavost opravy
+- cas a stav: odhad pracnosti, vykázaný čas, aktuální stav, způsob vyřešení
+- specifika u chyb a testů: prohlížeč, OS, verze aplikace, postup reprodukce, prostředí
 
-- typický životní cyklus:
+# Typický Zivotní Cyklus:
 New (Nový) -> Assigned (Přiřazený) -> Resolved (Vyřešený) -> Closed (Uzavřený)
-                                         ^                        |
-                                         +--- Reopen (Znovuotevřený)
+                           ^                        |
+                           +--- Reopen (Znovuotevřený)
 
-- způsoby vyřešení (resolution):
+# Způsoby Vyřešení
  - fixed (opraveno), invalid (neplatné hlášení), wontfix (nebude se opravovat), duplicate (duplicita)
 
-4. Praxe v GitLabu (dalsi nastroje spojene s tasky)
+# Praxe v GitLabu (dalsi nastroje spojene s tasky)
 - boardy: sloupce podle štítků
-- labels: dlasi deleni ukolu
-- milestones: seskupení úkolů do iterace/verze
 - time tracking: rychlé příkazy /estimate a /spend
 - grafy: burndown (zbývající práce), burnup (celkový rozsah vs. dokončeno -> odhalí scope creep).
 - propojení s kódem: odkaz v commit zprávě / MR (např. "Fix #121") (automaticky uzavře issue po začlenění do výchozí větve a zajistí dohledatelnost důvodu změny)
 
-5. Sprava Zdrojovych Kodu (SCM / VCS)
+# Sprava Zdrojovych Kodu (SCM / VCS)
 - přínosy:
  - bezpečné sdílení v týmu
  - verzování a kompletní historie změn
