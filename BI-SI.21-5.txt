@@ -12,19 +12,22 @@ SDÍLENÍ INFORMACÍ, SPRÁVA ÚKOLŮ/CHYB A SPRÁVA ZDROJOVÝCH KÓDŮ (BI-SI.2
 - Názvosloví není sjednocené: ticket, issue, work item, bug, task.
 - Nástroje: GitLab, GutHub, Jira (moderní standardy), dále Redmine, Trac Tickets, Mantis, Bugzilla.
 
-Atributy položky:
-- Identifikace: ID (např. #123), název, popis, závislosti/vazby.
-- Klasifikace: typ (defect/bug, enhancement, task), milník (milestone).
-- Priorita vs. Severita:
-  * Severita = technický/funkční dopad na systém a funkčnost (např. pád aplikace vs. překlep).
-  * Priorita = organizační/byznysové pořadí a naléhavost opravy (nemusí se shodovat!).
+- atributy položky:
+ - Identifikace: ID (např. #123), název, popis, závislosti/vazby.
+ - Klasifikace: typ (defect/bug, enhancement, task), milník (milestone).
+ - Priorita vs. Severita:
+  - Severita = technický/funkční dopad na systém a funkčnost (např. pád aplikace vs. překlep).
+  - Priorita = organizační/byznysové pořadí a naléhavost opravy (nemusí se shodovat!).
 - Čas a stav: odhad pracnosti, vykázaný čas, aktuální stav, způsob vyřešení.
-- Specifika u chyb (bugů) a testů: prohlížeč, OS, verze aplikace, postup reprodukce, testovací scénář, prostředí.
+- Specifika u chyb a testů: prohlížeč, OS, verze aplikace, postup reprodukce, prostředí.
 
-Typický životní cyklus:
+- typický životní cyklus:
 New (Nový) -> Assigned (Přiřazený) -> Resolved (Vyřešený) -> Closed (Uzavřený)
                                          ^                        |
                                          +--- Reopen (Znovuotevřený)
+
+- způsoby vyřešení (resolution):
+ - fixed (opraveno), invalid (neplatné hlášení), wontfix (nebude se opravovat), duplicate (duplicita)
 
 Způsoby vyřešení (resolution):
 - fixed (opraveno), invalid (neplatné hlášení), wontfix (nebude se opravovat), duplicate (duplicita).
