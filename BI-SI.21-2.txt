@@ -5,11 +5,12 @@ NOT NULL, UNIQUE, FOREIGN KEY, PRIMARY KEY, CHECK
 # IO RA
 - v zapisu tabulky:
   - PRIMARY KEY: A(#a) (podtrzeni)
-  - FOREIGN KEY: A[a] ⊆ B[a]
   - NOT NULL: A(*a)
 - mimo zapis tabulky:
   - UNIQUE: A[a] U
+  - FOREIGN KEY: A[a] ⊆ B[a]
   - CHECK: check(...)
+  
 
 # Slabá entita
 - PK = klíč vlastníka + vlastní atribut
