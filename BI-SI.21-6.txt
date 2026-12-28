@@ -1,7 +1,7 @@
 BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box, automatizace testů, statická analýza kódu, code review, zranitelnosti aplikací.;BI-IDO.21
 
 # Proc Testy
-- overujeme ze sw splnuje pozadavky a funguje spravne
+- overujeme ze sw splnuje pozadavky a je spolehlive
 - bezpecnejsi refactoring  (vime ze testovane chyby se nestanou)
 - vetsi duvera pri dodani
 
@@ -29,9 +29,6 @@ BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box,
 - FIRST: Fast, Independent, Repeatable, Self-validating, Timely. Struktura Arrange–Act–Assert (hlavne pro unit testy)
 - test doubles: stub (dodá vstupy), mock (ověří volání), fake (zjednodušená implementace)
   - pozor na overmocking
-
-- funknci:
-- nefunkcni:
 
 # Black vs White box
 
