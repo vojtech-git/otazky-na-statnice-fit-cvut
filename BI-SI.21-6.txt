@@ -30,6 +30,15 @@ BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box,
   - pozor na overmocking
 
 # Staticka Analyza Kodu
+- bez spuštění
+- hledá chybové vzory: 
+  - null
+  - duplikace (DRY)
+  - hesla v kódu
+  - SQL ze stringů
+  - slozita vetveni
+  - nepouzite imoprty, whitespace, formatovani
+- technicky dluh: neomezuje pouziti, produluzuje vyvoj
 
 # Code Review
 - Najde chyby v logice, špatný návrh, chybějící testy a bezpečnostní problémy, sdili znalosti v tymu
