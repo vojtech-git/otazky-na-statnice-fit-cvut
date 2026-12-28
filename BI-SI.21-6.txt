@@ -8,6 +8,7 @@ BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box,
 # Automatizace Testu
 - rychla zpetna vazba, levna opakovatelnost
 - mohou zlepsit navrh kodu, pochopeni pozadavku a slouzit jako dokumentace
+- spoustime v pipeline, push / merge
 
 # Typologie Testu
 
