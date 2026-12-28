@@ -22,7 +22,9 @@ BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box,
 - integrační testy: ověřují spolupráci částí a rozhraní mezi nimi
   - narrow integrační testy: mockovani; většina scénářů, hlavně poruchy (timeout, výpadek; nad realnou nemuzu vyvolat vypadek)
   - broad integrační testy: skutečné služby; pár klíčových, hlavně úspěšných scénářů; chyby jen ty, které vyvolá vstup (neplatný požadavek, neexistující objednávka)
-- E2E: celá aplikace očima uživatele (UI/API); realistické, pomalé, křehké 
+- E2E: celá aplikace očima uživatele (UI/API); realistické, pomalé, křehké
+
+- pyramida: hodně unit -> méně integračních -> málo E2E, Anti-pattern: zmrzlinový kornout
 
 - funknci:
 - nefunkcni:
