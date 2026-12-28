@@ -25,6 +25,8 @@ BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box,
 - E2E: celá aplikace očima uživatele (UI/API); realistické, pomalé, křehké
 
 - pyramida: hodně unit -> méně integračních -> málo E2E, Anti-pattern: zmrzlinový kornout
+- Arrange, Act, Assert
+- FIRST: Fast, Independent, Repeatable, Self-validating, Timely. Struktura Arrange–Act–Assert (hlavne pro unit testy)
 
 - funknci:
 - nefunkcni:
