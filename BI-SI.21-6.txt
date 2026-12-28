@@ -1,0 +1,1 @@
+BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box, automatizace testů, statická analýza kódu, code review, zranitelnosti aplikací.;BI-IDO.21
