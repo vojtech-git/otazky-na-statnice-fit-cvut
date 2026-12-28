@@ -23,5 +23,10 @@ BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box,
 # Staticka Analyza Kodu
 
 # Code Review
+- Najde chyby v logice, špatný návrh, chybějící testy a bezpečnostní problémy, sdili znalosti v tymu
 
 # Zranitelnost Aplikace
+- OWASP top 10 je seznam typu slabin ktere by mel vyvojar kontrolovat
+  - Broken Access Control: uživatel se dostane, kam nemá, např. změní ID v URL a vidí cizí objednávku
+  - Software Supply Chain Failures: problém přijde s knihovnou nebo dodavatelským řetězcem
+  - Injection: vstup od uživatele se vykoná jako kód.
