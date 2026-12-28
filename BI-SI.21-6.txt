@@ -11,11 +11,10 @@ BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box,
 - spoustime v pipeline, push / merge
 
 # Typologie Testu
-
 - funkční (splnuje pozadavky) x nefunkční (výkon, bezpečnost)
 
 - black box: ze specifikace, třídy ekvivalence (moc malo, ok, moc) x hraniční hodnoty (věk 18–99: 17, 18, 99, 100), nenajde netestované cesty v kódu
-- white box: ze struktury kódu, pokrytí řádků, větví, nenajde chybějící funkčnost, 100% pokrytí ≠ bez chyb.
+- white box: ze struktury kódu, pokrytí řádků, větví, nenajde chybějící funkčnost, 100% pokrytí ≠ bez chyb
 
 ## Rozsah
 - unit: malá jednotka izolovaně (bez DB, sítě, souborů); trva ms; přesná lokalizace chyby; nizka krehkost (nemusime prepisovat kdyz se neco zmeni); napr. spravne se overi sleva.
@@ -24,15 +23,11 @@ BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box,
   - broad integrační testy: skutečné služby; pár klíčových, hlavně úspěšných scénářů; chyby jen ty, které vyvolá vstup (neplatný požadavek, neexistující objednávka)
 - E2E: celá aplikace očima uživatele (UI/API); realistické, pomalé, křehké
 
-- pyramida: hodně unit -> méně integračních -> málo E2E, Anti-pattern: zmrzlinový kornout
+- pyramida: hodně unit -> méně integračních -> málo E2E
 - arrange, act, assert
-- FIRST: Fast, Independent, Repeatable, Self-validating, Timely. Struktura Arrange–Act–Assert (hlavne pro unit testy)
+- FIRST: Fast, Independent, Repeatable, Self-validating, Timely (hlavne pro unit testy)
 - test doubles: stub (dodá vstupy), mock (ověří volání), fake (zjednodušená implementace)
   - pozor na overmocking
-
-# Black vs White box
-
-
 
 # Staticka Analyza Kodu
 
