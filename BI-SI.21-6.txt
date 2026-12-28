@@ -1,10 +1,24 @@
 BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box, automatizace testů, statická analýza kódu, code review, zranitelnosti aplikací.;BI-IDO.21
 
+# Proc Testy
+- Overujeme ze sw splnuje pozadavky a funguje spravne
+- Levnejsi refactring (vime ze testovane chyby se nestanou)
+- Vetsi duvera pri dodani
+
 # Typologie Testu
+
+# Rozsah
+- unit:
+- integracni:
+- E2E:
 
 # Black vs White box
 
 # Automatizace Testu
+- Automaticke testy nestoji nic zopakovat
+- Maji vzdy stejne vstupni podminky a prostredi
+- Muzou bezet pri kazde zmene / rychla odezva
+- Zlepsit design, pochopeni pozadavku, dokumentace
 
 # Staticka Analyza Kodu
 
