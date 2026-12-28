@@ -53,11 +53,26 @@ New (Nový) -> Assigned (Přiřazený) -> Resolved (Vyřešený) -> Closed (Uzav
 # Branching Workflow
 - týmová dohoda o struktuře větví a způsobu slučování
 
-- Git Flow (vysoká komplexita, formální verzování / více verzí v produkci):
-  - Stálé větve: main/master (produkce + tagy verzí) a develop (integrace).
-  - Podpůrné: feature-* (z develop do develop), release-* (příprava vydání), hotfix-* (z main do main i do develop!).
-- GitHub Flow (nízká komplexita, časté nasazování / webové služby):
-  - Stálá větev main/master vždy v nasaditelném stavu + krátkodobé feature větve (merge přes Pull Request a ihned deploy).
-  - Neřeší složitější řízení více prostředí ani údržbu více starších verzí.
-- GitLab Flow (střední komplexita, více prostředí):
-  - Rozšiřuje práci s větvemi o stabilní větve prostředí (např. testing, staging, production) pro řízenou propagaci změn.
+## Git Flow
+- Kdy se používá: Vysoká komplexita, formální verzování, více starších verzí v produkci.
+- Stálé větve: main / master (produkce + tagy), develop (integrace).
+- Podpůrné větve:
+  - feature/*: z develop -> do develop
+  - release/*: z develop -> do main (a zpět do develop)
+  - hotfix/*: z main -> do main (a zpět do develop)
+
+## GitHub Flow
+- Kdy se používá: Nízká komplexita, časté nasazování, kontinuální dodávání (web, SaaS).
+- Stálé větve: main / master (vždy v nasaditelném stavu).
+- Podpůrné větve:
+  - feature/*: z main -> do main (přes PR, pak deploy)
+  - hotfix / release: samostatné větve se typicky nepoužívají (oprava z main -> main)
+
+## GitLab Flow
+- Kdy se používá: Střední komplexita, více prostředí (test, staging, produkce) bez těžkopádného verzování.
+- Stálé větve: main (integrace) + větve prostředí (staging, production).
+- Podpůrné větve:
+  - feature/*: z main -> do main (přes MR)
+  - propagace prostředí: main -> staging -> production (řízené sloučení / cherry-pick)
+  - opravy: z main -> do main, pak propagace dál (u verzí cherry-pick)
+
