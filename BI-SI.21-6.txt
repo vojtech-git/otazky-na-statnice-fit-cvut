@@ -5,7 +5,16 @@ BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box,
 - bezpecnejsi refactoring  (vime ze testovane chyby se nestanou)
 - vetsi duvera pri dodani
 
+# Automatizace Testu
+- rychla zpetna vazba, levna opakovatelnost
+- mohou zlepsit navrh kodu, pochopeni pozadavku a slouzit jako dokumentace
+
 # Typologie Testu
+
+- funkční (splnuje pozadavky) x nefunkční (výkon, bezpečnost)
+
+- black box: ze specifikace, třídy ekvivalence (moc malo, ok, moc) x hraniční hodnoty (věk 18–99: 17, 18, 99, 100), nenajde netestované cesty v kódu
+- white box: ze struktury kódu, pokrytí řádků, větví, nenajde chybějící funkčnost, 100% pokrytí ≠ bez chyb.
 
 # Rozsah
 - unit:
@@ -17,8 +26,7 @@ BI-SI.21-6;Zajištění kvality software: Typologie testů, black vs. white box,
 
 # Black vs White box
 
-# Automatizace Testu
-- rychla zpetna vazba, levna opakovatelnost
+
 
 # Staticka Analyza Kodu
 
