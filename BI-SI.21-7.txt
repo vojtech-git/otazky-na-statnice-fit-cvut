@@ -1,17 +1,71 @@
 BI-SI.21-7;Kontinuální integrace, nástroje pro sestavení aplikace, definice pipeline, release management, sémantické verzování, nasazení aplikace, správa prostředí, přínosy kontejnerizace a používané nástroje.;BI-IDO.21
 
-# Kontinualni Integrace
+KONTINUÁLNÍ INTEGRACE
+CI = časté začleňování změn do společné větve (aspoň denně),
+každá se automaticky sestaví a otestuje. Praxe, ne nástroj.
++ brzké odhalení chyb, menší konflikty, stejné prostředí buildu
+Cont. Delivery: navíc balíček připravený k nasazení (PROD ručně)
+Cont. Deployment: automaticky až do PROD
 
-# Nastroje pro Sestaveni Aplikace
+NÁSTROJE PRO SESTAVENÍ
+závislosti -> překlad -> testy -> zabalení = artefakt
++ opakovatelnost, správa (i tranzitivních) závislostí s verzemi
+Maven: pom.xml, konvence > konfigurace, fáze
+ validate-compile-test-package-verify-install-deploy
+Gradle: build.gradle (Groovy/Kotlin), tasky, pružnější
+npm (JS): package.json | Make (C/C++): Makefile
+Wrapper (gradlew, mvnw): verze nástroje uložená v repozitáři
 
-# Definice Pipeline
+DEFINICE PIPELINE
+Automatizovaný postup jako kód v repu (.gitlab-ci.yml, YAML)
+job = úloha; stage = skupina (stages sekvenčně, joby paralelně)
+runner = vykonává joby
+Spouštění: push, merge request, CRON, ručně
+Artefakt = výstup pro další joby; cache = jen zrychlení
+Proměnné: konfigurace a secrets (masked, protected)
+  stages: [build, test, deploy]
+  test:
+    stage: test
+    script: mvn test
+Nástroje: GitLab CI, GitHub Actions, Jenkins
 
-# Release Management
+RELEASE MANAGEMENT
+Řízení co, kdy a jak se vydá. Tag v Gitu, release notes,
+reprodukovatelný build (fixované závislosti).
+Deploy (technické umístění) x release (zpřístupnění uživatelům)
+Feature flags: nasazený, ale vypnutý kód, zapínání po skupinách
 
-# Semanticke Verzovani
+# SÉMANTICKÉ VERZOVÁNÍ
+MAJOR.MINOR.PATCH = nekompatibilní . nová funkce . oprava
+1.4.2 -> 2.0.0 / 1.5.0 / 1.4.3
+0.y.z počáteční vývoj; 2.0.0-rc.1 < 2.0.0
 
-# Nasazeni Aplikace
+# NASAZENÍ APLIKACE
+Automatizované, opakovatelné, s plánem návratu (rollback)
+Recreate (výpadek), Rolling (postupně), Blue-green (přepnutí),
+Canary (nejdřív část uživatelů)
+DB: verzované migrace (Flyway, Liquibase), záloha
+Expand-contract: přidat nové -> zápis do obou, přenést data ->
+přejít na nové -> smazat staré
 
-# Sprava Prostredi
+# SPRÁVA PROSTŘEDÍ
+DEV (vývoj), TEST (testy), UAT/PREPROD (akceptace), PROD
+Build once, deploy many: stejný artefakt, konfigurace zvenku
+Prostředí podobná PROD, izolovaná; secrets mimo repozitář
+Infrastructure as Code; řízený přístup; anonymizovaná data
 
-# Prinosy Kontejnerizace a Pouzivane Nastroje
+# KONTEJNERIZACE
+Kontejner = izolované procesy sdílející jádro hostitele
+(namespaces: co vidí, cgroups: kolik zdrojů)
+VM má vlastní OS; kontejner je lehčí, ale slaběji izolovaný
+Image = neměnná vrstvená šablona; volume = trvalá data
++ přenositelnost, rychlý start, hustota, snadný rollback
+  FROM eclipse-temurin:21-jre
+  COPY target/app.jar /app.jar
+  CMD ["java","-jar","/app.jar"]
+Docker/Podman, registry (Docker Hub, Harbor, GitLab),
+Compose (1 stroj), Kubernetes (cluster, škálování)
+
+# CELÝ TOK
+commit -> build + unit testy -> image -> registry -> TEST
+-> PREPROD -> schválení -> PROD -> monitoring / rollback
