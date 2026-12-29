@@ -1,0 +1,17 @@
+BI-SI.21-7;Kontinuální integrace, nástroje pro sestavení aplikace, definice pipeline, release management, sémantické verzování, nasazení aplikace, správa prostředí, přínosy kontejnerizace a používané nástroje.;BI-IDO.21
+
+# Kontinualni Integrace
+
+# Nastroje pro Sestaveni Aplikace
+
+# Definice Pipeline
+
+# Release Management
+
+# Semanticke Verzovani
+
+# Nasazeni Aplikace
+
+# Sprava Prostredi
+
+# Prinosy Kontejnerizace a Pouzivane Nastroje
