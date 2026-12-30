@@ -1,6 +1,12 @@
 BI-SI.21-8;Konceptuální modelování, jeho význam, základní pojmy a způsoby modelování reálného světa. OntoUML a jeho konstrukty, transformace do objektového modelu.;BI-KOM.21
 
-KONCEPTUÁLNÍ MODELOVÁNÍ, ONTOLOGIE (UFO) A ONTOUML
+# Zaklady konceptualniho modelovani
+- proc je dobre
+- co je ontologie
+  - vyssi
+  - domenova
+  - jadrova
+- ulmanuv trojuhelnik
 
 1. Základy konceptuálního modelování a ontologie
 - Konceptuální modelování: činnost popisující aspekty fyzického a sociálního světa pro porozumění a komunikaci; zachycuje strukturu, pravidla a omezení domény nezávisle na implementaci (neřeší DB, UI ani kód).
