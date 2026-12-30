@@ -1,15 +1,16 @@
 BI-SI.21-7;Kontinuální integrace, nástroje pro sestavení aplikace, definice pipeline, release management, sémantické verzování, nasazení aplikace, správa prostředí, přínosy kontejnerizace a používané nástroje.;BI-IDO.21
 
-KONTINUÁLNÍ INTEGRACE
-CI = časté začleňování změn do společné větve (aspoň denně),
-každá se automaticky sestaví a otestuje. Praxe, ne nástroj.
+# Kontinualní integrace
+- CI = časté začleňování změn do společné větve
+- automatické sestavení a otestování
+- praxe, ne nástroj
 + brzké odhalení chyb, menší konflikty, stejné prostředí buildu
 Cont. Delivery: navíc balíček připravený k nasazení (PROD ručně)
 Cont. Deployment: automaticky až do PROD
 
 NÁSTROJE PRO SESTAVENÍ
 závislosti -> překlad -> testy -> zabalení = artefakt
-+ opakovatelnost, správa (i tranzitivních) závislostí s verzemi
++ opakovatelnost, správa závislostí, verze závislostí
 Maven: pom.xml, konvence > konfigurace, fáze
  validate-compile-test-package-verify-install-deploy
 Gradle: build.gradle (Groovy/Kotlin), tasky, pružnější
