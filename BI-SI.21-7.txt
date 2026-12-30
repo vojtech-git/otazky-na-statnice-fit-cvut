@@ -4,69 +4,63 @@ BI-SI.21-7;Kontinuální integrace, nástroje pro sestavení aplikace, definice 
 - CI = časté začleňování změn do společné větve
 - automatické sestavení a otestování
 - praxe, ne nástroj
-+ brzké odhalení chyb, menší konflikty, stejné prostředí buildu
-Cont. Delivery: navíc balíček připravený k nasazení (PROD ručně)
-Cont. Deployment: automaticky až do PROD
+- + brzké odhalení chyb, menší konflikty, stejné prostředí buildu
+- continuous delivery: tvorba balíčku připraveného k nasazení
+- continuous deployment: automaticky až do produkce
 
-NÁSTROJE PRO SESTAVENÍ
-závislosti -> překlad -> testy -> zabalení = artefakt
-+ opakovatelnost, správa závislostí, verze závislostí
-Maven: pom.xml, konvence > konfigurace, fáze
- validate-compile-test-package-verify-install-deploy
-Gradle: build.gradle (Groovy/Kotlin), tasky, pružnější
-npm (JS): package.json | Make (C/C++): Makefile
-Wrapper (gradlew, mvnw): verze nástroje uložená v repozitáři
+# Nástroje pro sestavení aplikace
+- závislosti -> překlad -> testy -> zabalení = build
+- + opakovatelnost, správa závislostí, verze závislostí
+- maven, gradle, npm, makefile
+- wrapper (gradlew, mvnw): verze nástroje uložená v repozitáři
 
-DEFINICE PIPELINE
-Automatizovaný postup jako kód v repu (.gitlab-ci.yml, YAML)
-job = úloha; stage = skupina (stages sekvenčně, joby paralelně)
-runner = vykonává joby
-Spouštění: push, merge request, CRON, ručně
-Artefakt = výstup pro další joby; cache = jen zrychlení
-Proměnné: konfigurace a secrets (masked, protected)
+# Definice pipeline
+- automatizovaný postup jako kód v repu (.gitlab-ci.yml)
+- job a stage (stages sekvenčně, joby paralelně)
+- spouštění: push, merge, CRON, ručně
+- artefakt: výstup pro další joby
+- cache: zrychlení, lokalne stazene zavislosti / nastroje
+- proměnné: konfigurace a secrets
+
   stages: [build, test, deploy]
   test:
     stage: test
     script: mvn test
-Nástroje: GitLab CI, GitHub Actions, Jenkins
 
-RELEASE MANAGEMENT
-Řízení co, kdy a jak se vydá. Tag v Gitu, release notes,
-reprodukovatelný build (fixované závislosti).
-Deploy (technické umístění) x release (zpřístupnění uživatelům)
-Feature flags: nasazený, ale vypnutý kód, zapínání po skupinách
+- nástroje: GitLab CI, GitHub Actions, Jenkins
 
-# SÉMANTICKÉ VERZOVÁNÍ
-MAJOR.MINOR.PATCH = nekompatibilní . nová funkce . oprava
-1.4.2 -> 2.0.0 / 1.5.0 / 1.4.3
-0.y.z počáteční vývoj; 2.0.0-rc.1 < 2.0.0
+# Release management
+- řízení co, kdy a jak se vydá, tag v gitu, release notes, reprodukovatelný build (fixované závislosti)
+- deploy (technické umístění) x release (zpřístupnění uživatelům)
+- feature flags: nasazený, ale vypnutý kód, zapínání po skupinách
 
-# NASAZENÍ APLIKACE
-Automatizované, opakovatelné, s plánem návratu (rollback)
-Recreate (výpadek), Rolling (postupně), Blue-green (přepnutí),
-Canary (nejdřív část uživatelů)
-DB: verzované migrace (Flyway, Liquibase), záloha
-Expand-contract: přidat nové -> zápis do obou, přenést data ->
-přejít na nové -> smazat staré
+# Sémantické verzovaní
+- MAJOR.MINOR.PATCH = nekompatibilní . nová funkce . oprava
+- 1.4.2 -> 2.0.0 / 1.5.0 / 1.4.3
 
-# SPRÁVA PROSTŘEDÍ
-DEV (vývoj), TEST (testy), UAT/PREPROD (akceptace), PROD
-Build once, deploy many: stejný artefakt, konfigurace zvenku
-Prostředí podobná PROD, izolovaná; secrets mimo repozitář
-Infrastructure as Code; řízený přístup; anonymizovaná data
+# Nasazení aplikace
+- automatizované, opakovatelné, s plánem návratu
+- recreate (výpadek), rolling (postupně), blue-green (přepnutí), canary (nejdřív část uživatelů)
+- db: verzované migrace (Flyway, Liquibase), záloha
+- expand-contract: přidat nové -> zápis do obou, přenést data -> přejít na nové -> smazat staré
 
-# KONTEJNERIZACE
-Kontejner = izolované procesy sdílející jádro hostitele
-(namespaces: co vidí, cgroups: kolik zdrojů)
-VM má vlastní OS; kontejner je lehčí, ale slaběji izolovaný
-Image = neměnná vrstvená šablona; volume = trvalá data
-+ přenositelnost, rychlý start, hustota, snadný rollback
+# Správa prostředí
+- DEV (vývoj), TEST (testy), UAT/PREPROD (akceptace), PROD
+- build once, deploy many: stejný artefakt, konfigurace zvenku
+- prostředí podobná PROD, izolovaná; secrets mimo repozitář
+- infrastructure as code; řízený přístup; anonymizovaná data
+
+# Kontejnerizace
+- kontejner = izolované procesy sdílející jádro hostitele (namespaces: co vidí, cgroups: kolik zdrojů)
+- VM má vlastní OS; kontejner je lehčí, ale slaběji izolovaný
+- image = neměnná vrstvená šablona; volume = trvalá data
+- + přenositelnost, rychlý start, hustota, snadný rollback
+
   FROM eclipse-temurin:21-jre
   COPY target/app.jar /app.jar
   CMD ["java","-jar","/app.jar"]
-Docker/Podman, registry (Docker Hub, Harbor, GitLab),
-Compose (1 stroj), Kubernetes (cluster, škálování)
+  
+- Docker/Podman, registry (Docker Hub, Harbor, GitLab), Compose, Kubernetes (cluster, škálování)
 
-# CELÝ TOK
-commit -> build + unit testy -> image -> registry -> TEST
--> PREPROD -> schválení -> PROD -> monitoring / rollback
+# Celý tok
+commit -> build + unit testy -> image -> registry -> TEST -> PREPROD -> schválení -> PROD -> monitoring / rollback
