@@ -6,6 +6,10 @@ BI-SI.21-8;Konceptuální modelování, jeho význam, základní pojmy a způsob
   - vyssi
   - domenova
   - jadrova
+- co je ufo
+  - ufo a
+  - ufo b
+  - ufo c
 - ulmanuv trojuhelnik
 
 1. Základy konceptuálního modelování a ontologie
