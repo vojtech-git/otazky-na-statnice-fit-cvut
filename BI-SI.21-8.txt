@@ -1,0 +1,1 @@
+BI-SI.21-8;Konceptuální modelování, jeho význam, základní pojmy a způsoby modelování reálného světa. OntoUML a jeho konstrukty, transformace do objektového modelu.;BI-KOM.21
