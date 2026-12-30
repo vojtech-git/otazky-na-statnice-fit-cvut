@@ -10,6 +10,8 @@ BI-SI.21-8;Konceptuální modelování, jeho význam, základní pojmy a způsob
   - ufo a
   - ufo b
   - ufo c
+- co je omg
+- semanticka sit, er diagram, fact-based modelling, kl-one, unified modelling language, semanticky web, onto uml
 - ulmanuv trojuhelnik
 
 1. Základy konceptuálního modelování a ontologie
