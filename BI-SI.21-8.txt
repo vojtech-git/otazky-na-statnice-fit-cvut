@@ -1,1 +1,75 @@
 BI-SI.21-8;Konceptuální modelování, jeho význam, základní pojmy a způsoby modelování reálného světa. OntoUML a jeho konstrukty, transformace do objektového modelu.;BI-KOM.21
+
+KONCEPTUÁLNÍ MODELOVÁNÍ, ONTOLOGIE (UFO) A ONTOUML
+
+1. Základy konceptuálního modelování a ontologie
+- Konceptuální modelování: činnost popisující aspekty fyzického a sociálního světa pro porozumění a komunikaci; zachycuje strukturu, pravidla a omezení domény nezávisle na implementaci (neřeší DB, UI ani kód).
+- Ullmannův trojúhelník: propojuje Symbol (model/pojem) — Konceptualizaci (myšlenka/význam) — Referent (realita). Vztah symbol-referent není přímý; homonymie a synonymie vznikají nesouladem konceptualizací.
+- Ontologie: explicitní specifikace kategorií, vlastností a vztahů. Úrovně:
+  * fundamentální / vyšší (např. UFO) – obecné kategorie bytí,
+  * jádrové / referenční (např. UFO-S) – širší domény (služby, smlouvy),
+  * doménové – konkrétní obor (bankovnictví, zdravotnictví).
+- Ontologický závazek a intersubjektivita: každý model zavádí pohled na to, jaké entity existují. Problém intersubjektivity = různí aktéři nemají stejnou konceptualizaci, proto je nutné významy vyjednávat a vyjasňovat.
+
+2. UFO a OntoUML (vs. UML SE)
+- UFO (Unified Foundational Ontology):
+  * UFO-A: enduranty (struktura, objekty, vztahy, aspekty) – základ pro OntoUML.
+  * UFO-B: perduranty (události, procesy, chování v čase).
+  * UFO-C: sociální realita (závazky, agenti, instituce).
+- OntoUML: profil UML sémanticky sladěný s UFO-A. Rozdíly oproti UML pro SW inženýrství (UML SE):
+  * Není vazba třída–instance 1:1 (jedna entita má současně více typů, např. kind + phase + role).
+  * Neřeší metody, viditelnost ani návrh rozhraní – jen doménovou sémantiku.
+  * Přísná pravidla a stereotypy vynucující ontologickou konzistenci.
+- Princip identity: kognitivní/ontologické kritérium umožňující rozlišit a spočítat jedince (reference a kvantifikace). NEJDE o technické UUID nebo primární klíč v DB.
+
+3. Rigidita a taxonomie typů v OntoUML
+- Rigidita (modální logika napříč možnými světy):
+  * Rigidní (R+): instance patří do typu vždy, kdy existuje (např. Person).
+  * Anti-rigidní (R-): může do typu vstoupit i jej opustit bez zániku identity (např. Student, Child).
+  * Semi-rigidní (R~): pro některé instance rigidní, pro jiné ne.
+- Sortální typy (nesou princip identity, identity +):
+  * <<kind>>: rigidní, poskytuje princip identity (každá instance má právě jeden kind).
+  * <<subkind>>: rigidní specializace sortálu (dědí princip identity).
+  * <<phase>>: anti-rigidní, založeno na vnitřním stavu; typicky partitiv {disjoint, complete} (např. Child / Adult).
+  * <<role>>: anti-rigidní, relačně závislé (např. Employee, Student).
+- Non-sortální typy (abstraktní, sjednocují různé principy identity, identity -):
+  * <<category>>: rigidní (např. InsuredEntity pro Person i Organization).
+  * <<roleMixin>>: anti-rigidní, relačně závislý (např. Customer).
+  * <<phaseMixin>>: anti-rigidní, vnitřní stav napříč druhy.
+  * <<mixin>>: semi-rigidní.
+- Generalization set: sdružení podtypů nad nadtypem s metaatributy disjoint (vzájemná výlučnost) a complete (pokrytí celku).
+
+4. Relace, relátory, reifikace a teorie celek–část
+- Formální relace (<<formal>>): odvoditelná z vnitřních vlastností entit (/název), bez pojicí entity (např. „je starší než“).
+- Materiální relace (<<material>>): založená na vnějším kontextu; vyžaduje relátor.
+- Relátor (<<relator>>) a <<mediation>>: existenčně závislý rigidní sortál fungující jako truth-maker materiální relace (např. Marriage, EmploymentContract). Přes <<mediation>> váže účastníky a nese životní cyklus vztahu.
+- Reifikace: rozklad zjednodušené vazby na explicitní entity (např. married to -> Husband, Wife + Marriage + mediace).
+- Závislosti a vlastnosti částí:
+  * Generická závislost (na typu) vs. existenční závislost (na konkrétní instanci).
+  * Povinná část, {essential} (celek bez typu části neexistuje), {inseparable} (část nemůže existovat bez celku), {immutablePart} (nelze vyměnit identitu části), {immutableWhole} (část vázána na konkrétní celek).
+  * Sdílitelnost (shareability): odvoditelná z multiplicit (sdílená vs. nesdílená část).
+- Vztahy celek–část:
+  * <<quantity>>: spojité množství (containment, subQuantityOf).
+  * <<collective>>: homogenní celek (memberOf, subCollectionOf).
+  * Funkční celek: různorodé funkční role částí (componentOf).
+
+5. Aspekty, ověřování modelů a anti-patterny
+- Aspekty (existenčně závislé, vázané na nositele přes inherence / <<characterization>>):
+  * <<quality>>: má strukturovaný/měřitelný prostor hodnot (výška, barva).
+  * <<mode>>: bez standardizovaného hodnotového prostoru (dovednost, závazek, přesvědčení).
+- Verifikace vs. validace:
+  * Verifikace: syntaktická/formální kontrola pravidel OntoUML/UFO.
+  * Validace: ověření s doménovým expertem, zda model odpovídá realitě.
+- Anti-patterny: typické vzory upozorňující na chybný závazek či nejednoznačnost (např. BinOver, DepPhase, FreeRole, HetColl, MixRig, MultDep, RelRig, UndefPhase).
+
+6. Abstrakce a transformace do OOP (MDD)
+- Sémantický zoom: redukce rozsáhlého modelu pravidly přepisu na sémantickou kostru (klíčové druhy, vztahy, enumerace).
+- MDD (Model-Driven Development): CIM (doména, OntoUML) -> PIM (nezávislý na technologii) -> PSM (platformově specifický) -> ISM (kód/implementace).
+- Transformace OntoUML do OOP (degenerace, protože OOP dědičnost je rigidní a statická):
+  * Multiplicity: tvrdé vynucení (konstruktory, DB omezení) vs. měkké/průběžné.
+  * Navigace 1:1 / 1:N: u relátorů a složitých vazeb Relationship Object Pattern.
+  * Non-disjoint dědění a mixiny: emulace rozhraními, kompozicí a delegováním.
+  * <<role>> a <<roleMixin>>: skládání/delegování na objekty rolí (ne dědění).
+  * <<phase>>: vzor State (řízená změna stavu bez změny identity).
+  * <<collective>> / <<quantity>>: kolekce nebo doménové třídy s kontrolou pravidel.
+  * {essential}, {inseparable}, {immutablePart}: kaskádové mazání, zákaz výměny reference, invarianty v setterech.
