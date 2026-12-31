@@ -37,6 +37,15 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - jazyk generovaný gramatikou (L(G)) - množina všech vět generovaných gramatikou G
 - G1 a G2 jsou ekvivalentní pokud L(G1) = L(G2)
 
+# Klasifikace jazyků
+- rekurzivně spočetný - turingův stroj
+- kontextový - lineárně omezený automat
+- bezkontextový - zásobníkový automat
+  - A → α, kde A ∈ N, α ∈ (N ∪ Σ)^*
+- regulární - konečný automat
+  - A → aB nebo A → a, kde A, B ∈ N, a ∈ Σ, S → ε pokud se S nevyskytuje na pravé straně žádného pravidla
+- rekurzivně spočetný ⊆ kontextový ⊆ bezkontextový ⊆ regulární
+
 - [5] Abeceda, řetězec a jazyk - Základní stavební kameny teorie: konečná množina symbolů Σ,, množiny Σ* a Σ+ a definice jazyka jako podmnožiny L ⊆ Σ*.
 - [5] Operace nad řetězci a jazyky - Zřetězení, reverze x^R, délka |x|, množinové operace (sjednocení, průnik, rozdíl), doplněk, součin jazyků, mocnina L^n, iterace (Kleene star L*) a pozitivní iterace (L+).
 - [4] Formální gramatika a derivace - Čtveřice G = (N, Σ, P, S), přepisovací pravidla, přímá a více-kroková derivace (⇒, ⇒*, ⇒+), větná forma, věta, jazyk generovaný gramatikou L(G) a ekvivalence gramatik.
