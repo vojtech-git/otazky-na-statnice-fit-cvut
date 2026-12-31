@@ -59,6 +59,8 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - konfigurace automatu: Nechť M = (Q, Σ, δ, q_0, F) je konečný automat. Dvojici (q, w) ∈ Q × Σ* nazveme konfigurací konečného automatu M. Konfiguraci (q_0, w) nazveme počáteční konfigurací konečného automatu M, konfiguraci (q, ε), kde q ∈ F, nazveme přijímající konfigurací konečného automatu M
 - přechod DKA - Nechť M = (Q, Σ, δ, q_0, F) je deterministický konečný automat. Nechť ⊢_m je relace nad Q × Σ* (tj. podmnožina (Q × Σ*) × (Q × Σ*)) taková, že (q, w) ⊢ₘ (p, w') právě tehdy, když w = aw' a δ(q, a) = p pro nějaké a ∈ Σ, w' ∈ Σ*. Prvek relace ⊢_m nazveme přechodem v automatu M
 - jazyk přijímaný DKA - L(M) = {w : w ∈ Σ*, ∃q ∈ F : (q_0, w) ⊢* (q, ε)} je jazyk přijímaný automatem M
+- úplně určený DKA - Deterministický konečný automat M = (Q, Σ, δ, q_0, F) nazveme úplně určený, když zobrazení δ(q, a) je definováno pro všechny dvojice stavů q ∈ Q a vstupních symbolů a ∈ Σ.
+  - Doplněk DKA na úplně určený - přidáme nulový stav q_x. Pokud není definovaný přechod δ(q, a) pak přidáme δ(q, a) -> q_x.
 
 
 - [5] Kleeneova věta - Jazyk je regulární právě tehdy, když je přijímán konečným automatem (základ vzájemné převoditelnosti mezi RG, RV a KA).
