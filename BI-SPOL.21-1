@@ -1,7 +1,7 @@
 BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné automaty. Determinizace konečného automatu. Minimalizace deterministického konečného automatu. Operace s konečnými automaty. Regulární gramatiky, regulární výrazy, regulární rovnice.;BI-AAG.21
 
-# Regulární jazyky (základní pojmy)
-- abeceda - konečná množina symbolů (značíme Σ)
+# Základní pojmy
+- abeceda (Σ) - konečná množina symbolů
 - řetězec - konečná posloupnost symbolů
 - ε - prázdny řetězec
 - Σ* - množina všech řetězců nad Σ
@@ -9,12 +9,26 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - x.y - zřetězení
 - x^R - reverze řetězce
 - |x| - délka řetězce (|x| = 0 <=> x = ε)
+
+# Jazyky
 - L - jazyk, množina řetezců z nějaké Σ*
 - doplňek L - Σ* / L
-- součin jazyků L1, L2 - L = L1.L2 = {xy : x ∈ L1, y ∈ L2}, L je nad Σ1 ∪ Σ2
+- součin jazyků L1, L2 - L = L1.L2 = {xy : x ∈ L1, y ∈ L2} => L je nad Σ1 ∪ Σ2
 - L^n - L.L^(n−1), L^0 = {ε}
 - L* - L^0 ∪ L^1 ∪ L^2 ∪ ... ∪ L^inf
 - L+ - L^1 ∪ ... ∪ L^inf
+- sjednocení, průnik, rozdíl (triviální, je to množina)
+
+# Gramatiky
+- gramatika G - (N, Σ, P, S)
+  - N - konečná množina neterminálních symbolů
+  - Σ - konečná množina terminálních symbolů (Σ ∩ N = ∅)
+  - P - množina pravidel ((N ∪ Σ)∗.N.(N ∪ Σ)∗ × (N ∪ Σ)∗)
+  - S ∈ N - počáteční symbol gramatiky
+- x ⇒ y - G = (N, Σ, P, S), x, y ∈ (N ∪ Σ)∗. Říkáme, že x přímo derivuje y (x ⇒ y), jestliže existuje (α → β) ∈ P a γ, δ ∈ (N ∪ Σ)∗ takové, že x = γαδ, y = γβδ
+  - (prostě ŘETĚZEC x přimo derivuje ŘETĚZEC y pokud se z x na y dostanu jednim pravidlem)
+  - pozor že jde o vztah řetězců ne pravidel nebo něčeho jinýho
+
 
 - [5] Abeceda, řetězec a jazyk - Základní stavební kameny teorie: konečná množina symbolů Σ,, množiny Σ* a Σ+ a definice jazyka jako podmnožiny L ⊆ Σ*.
 - [5] Operace nad řetězci a jazyky - Zřetězení, reverze x^R, délka |x|, množinové operace (sjednocení, průnik, rozdíl), doplněk, součin jazyků, mocnina L^n, iterace (Kleene star L*) a pozitivní iterace (L+).
