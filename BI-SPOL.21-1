@@ -1,11 +1,17 @@
 BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné automaty. Determinizace konečného automatu. Minimalizace deterministického konečného automatu. Operace s konečnými automaty. Regulární gramatiky, regulární výrazy, regulární rovnice.;BI-AAG.21
 
 # Regulární jazyky (základní pojmy)
-- abeceda
-- retezec
-- jazyk
+- abeceda - konečná množina symbolů (značíme Σ)
+- řetězec - konečná posloupnost symbolů
+- ε - prázdny řetězec
+- Σ* - množina všech řetězců nad Σ
+- Σ+ - množina všech neprázdných řetězců nad Σ
+- x.y - zřetězení
+- x^R - reverze řetězce
+- |x| - délka řetězce (|x| = 0 <=> x = ε)
+- L - jazyk, množina řetezců z nějaké Σ*
 
-- [5] Abeceda, řetězec a jazyk - Základní stavební kameny teorie: konečná množina symbolů Σ, konečné posloupnosti symbolů včetně prázdného řetězce ε, množiny Σ* a Σ+ a definice jazyka jako podmnožiny L ⊆ Σ*.
+- [5] Abeceda, řetězec a jazyk - Základní stavební kameny teorie: konečná množina symbolů Σ,, množiny Σ* a Σ+ a definice jazyka jako podmnožiny L ⊆ Σ*.
 - [5] Operace nad řetězci a jazyky - Zřetězení, reverze x^R, délka |x|, množinové operace (sjednocení, průnik, rozdíl), doplněk, součin jazyků, mocnina L^n, iterace (Kleene star L*) a pozitivní iterace (L+).
 - [4] Formální gramatika a derivace - Čtveřice G = (N, Σ, P, S), přepisovací pravidla, přímá a více-kroková derivace (⇒, ⇒*, ⇒+), větná forma, věta, jazyk generovaný gramatikou L(G) a ekvivalence gramatik.
 - [4] Charakterizace regulárních jazyků přes konečné jazyky - Regulární jazyky tvoří nejmenší třídu jazyků obsahující všechny konečné jazyky a uzavřenou na sjednocení, součin, iteraci a doplněk.
