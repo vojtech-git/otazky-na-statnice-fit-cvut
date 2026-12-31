@@ -44,6 +44,8 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - A → α, kde A ∈ N, α ∈ (N ∪ Σ)^*
 - regulární - konečný automat
   - A → aB nebo A → a, kde A, B ∈ N, a ∈ Σ, S → ε pokud se S nevyskytuje na pravé straně žádného pravidla
+  - všechny konečné jazyky jsou regulární
+  - regulární jazyky jsou uzavřené na sjednocení, součin, iteraci a doplněk
 -  regulární ⊆ bezkontextový ⊆ kontextový ⊆ rekurzivně spočetný
 - jazyk L = {0^n 1^n : n >= 1} je bezkontextový (umí ho vygenerovat gramatika S -> 0S1 | 01), ale není regulární, protože konečný automat si nedokáže „pamatovat“ libovolně velký počet nul (Zatímco nadmnožina {0,1}^+ regulární je)
 
