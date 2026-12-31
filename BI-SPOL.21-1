@@ -35,6 +35,7 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - větná forma - řetězec přijmaný gramatikou
 - věta - větná forma, která neobsahuje žádné neterminální symboly
 - jazyk generovaný gramatikou (L(G)) - množina všech vět generovaných gramatikou G
+- G1 a G2 jsou ekvivalentní pokud L(G1) = L(G2)
 
 - [5] Abeceda, řetězec a jazyk - Základní stavební kameny teorie: konečná množina symbolů Σ,, množiny Σ* a Σ+ a definice jazyka jako podmnožiny L ⊆ Σ*.
 - [5] Operace nad řetězci a jazyky - Zřetězení, reverze x^R, délka |x|, množinové operace (sjednocení, průnik, rozdíl), doplněk, součin jazyků, mocnina L^n, iterace (Kleene star L*) a pozitivní iterace (L+).
