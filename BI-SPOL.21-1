@@ -10,6 +10,11 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - x^R - reverze řetězce
 - |x| - délka řetězce (|x| = 0 <=> x = ε)
 - L - jazyk, množina řetezců z nějaké Σ*
+- doplňek L - Σ* / L
+- součin jazyků L1, L2 - L = L1.L2 = {xy : x ∈ L1, y ∈ L2}, L je nad Σ1 ∪ Σ2
+- L^n - L.L^(n−1), L^0 = {ε}
+- L* - L^0 ∪ L^1 ∪ L^2 ∪ ... ∪ L^inf
+- L+ - L^1 ∪ ... ∪ L^inf
 
 - [5] Abeceda, řetězec a jazyk - Základní stavební kameny teorie: konečná množina symbolů Σ,, množiny Σ* a Σ+ a definice jazyka jako podmnožiny L ⊆ Σ*.
 - [5] Operace nad řetězci a jazyky - Zřetězení, reverze x^R, délka |x|, množinové operace (sjednocení, průnik, rozdíl), doplněk, součin jazyků, mocnina L^n, iterace (Kleene star L*) a pozitivní iterace (L+).
