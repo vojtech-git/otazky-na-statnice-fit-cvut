@@ -25,10 +25,16 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - Σ - konečná množina terminálních symbolů (Σ ∩ N = ∅)
   - P - množina pravidel ((N ∪ Σ)∗.N.(N ∪ Σ)∗ × (N ∪ Σ)∗)
   - S ∈ N - počáteční symbol gramatiky
-- x ⇒ y - G = (N, Σ, P, S), x, y ∈ (N ∪ Σ)∗. Říkáme, že x přímo derivuje y (x ⇒ y), jestliže existuje (α → β) ∈ P a γ, δ ∈ (N ∪ Σ)∗ takové, že x = γαδ, y = γβδ
+- x => y - G = (N, Σ, P, S), x, y ∈ (N ∪ Σ)∗. Říkáme, že x přímo derivuje y (x ⇒ y), jestliže existuje (α → β) ∈ P a γ, δ ∈ (N ∪ Σ)∗ takové, že x = γαδ, y = γβδ
   - (prostě ŘETĚZEC x přimo derivuje ŘETĚZEC y pokud se z x na y dostanu jednim pravidlem)
   - pozor že jde o vztah řetězců ne pravidel nebo něčeho jinýho
-
+- α =>^k β - jestliže existuje posloupnost α0, α1, ..., αk, pro k ≥ 0, k + 1 řetězců takových, že α = α_0, α_i−1 ⇒ α_i pro 1 ≤ i ≤ k, a αk = β. Tuto posloupnost nazveme derivací řetězce β z řetězce α, která má délku k v gramatice G.
+  - a => b pokud se z a dostaneme na b pres nekolik pravidel
+- α =>^+ β - α derivuje β po nenulovém počtu kroků
+- α =>^* β - α derivuje β po libovolném počtu kroků
+- větná forma - řetězec přijmaný gramatikou
+- věta - větná forma, která neobsahuje žádné neterminální symboly
+- jazyk generovaný gramatikou (L(G)) - množina všech vět generovaných gramatikou G
 
 - [5] Abeceda, řetězec a jazyk - Základní stavební kameny teorie: konečná množina symbolů Σ,, množiny Σ* a Σ+ a definice jazyka jako podmnožiny L ⊆ Σ*.
 - [5] Operace nad řetězci a jazyky - Zřetězení, reverze x^R, délka |x|, množinové operace (sjednocení, průnik, rozdíl), doplněk, součin jazyků, mocnina L^n, iterace (Kleene star L*) a pozitivní iterace (L+).
