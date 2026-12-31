@@ -20,7 +20,7 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - sjednocení, průnik, rozdíl (triviální, je to množina)
 
 # Gramatiky
-- gramatika G - (N, Σ, P, S)
+- gramatika (G) - (N, Σ, P, S)
   - N - konečná množina neterminálních symbolů
   - Σ - konečná množina terminálních symbolů (Σ ∩ N = ∅)
   - P - množina pravidel ((N ∪ Σ)∗.N.(N ∪ Σ)∗ × (N ∪ Σ)∗)
@@ -49,10 +49,17 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 -  regulární ⊆ bezkontextový ⊆ kontextový ⊆ rekurzivně spočetný
 - jazyk L = {0^n 1^n : n >= 1} je bezkontextový (umí ho vygenerovat gramatika S -> 0S1 | 01), ale není regulární, protože konečný automat si nedokáže „pamatovat“ libovolně velký počet nul (Zatímco nadmnožina {0,1}^+ regulární je)
 
-- [5] Abeceda, řetězec a jazyk - Základní stavební kameny teorie: konečná množina symbolů Σ,, množiny Σ* a Σ+ a definice jazyka jako podmnožiny L ⊆ Σ*.
-- [5] Operace nad řetězci a jazyky - Zřetězení, reverze x^R, délka |x|, množinové operace (sjednocení, průnik, rozdíl), doplněk, součin jazyků, mocnina L^n, iterace (Kleene star L*) a pozitivní iterace (L+).
-- [4] Formální gramatika a derivace - Čtveřice G = (N, Σ, P, S), přepisovací pravidla, přímá a více-kroková derivace (⇒, ⇒*, ⇒+), větná forma, věta, jazyk generovaný gramatikou L(G) a ekvivalence gramatik.
-- [4] Charakterizace regulárních jazyků přes konečné jazyky - Regulární jazyky tvoří nejmenší třídu jazyků obsahující všechny konečné jazyky a uzavřenou na sjednocení, součin, iteraci a doplněk.
+# Deterministické a nedeterministické konečné automaty
+- automat (M) - (Q, Σ, δ, q0, F)
+  - Q je konečná množina vnitřních stavů
+  - Σ je konečná vstupní abeceda
+  - δ je zobrazení z Q × Σ do Q
+  - q_0 ∈ Q je počáteční stav
+  - F ⊆ Q je množina koncových stavů
+- konfigurace automatu: Nechť M = (Q, Σ, δ, q_0, F) je konečný automat. Dvojici (q, w) ∈ Q × Σ* nazveme konfigurací konečného automatu M. Konfiguraci (q_0, w) nazveme počáteční konfigurací konečného automatu M, konfiguraci (q, ε), kde q ∈ F, nazveme přijímající konfigurací konečného automatu M
+- přechod DKA - Nechť M = (Q, Σ, δ, q_0, F) je deterministický konečný automat. Nechť ⊢_m je relace nad Q × Σ* (tj. podmnožina (Q × Σ*) × (Q × Σ*)) taková, že (q, w) ⊢ₘ (p, w') právě tehdy, když w = aw' a δ(q, a) = p pro nějaké a ∈ Σ, w' ∈ Σ*. Prvek relace ⊢_m nazveme přechodem v automatu M
+
+
 - [5] Kleeneova věta - Jazyk je regulární právě tehdy, když je přijímán konečným automatem (základ vzájemné převoditelnosti mezi RG, RV a KA).
 
 # Deterministické a nedeterministické konečné automaty
