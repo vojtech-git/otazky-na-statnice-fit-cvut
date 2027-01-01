@@ -47,13 +47,35 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - doplnění DKA na úplně určený
   - Do automatu přidáme nový tzv. nulový stav q_∅ a přidáme z něj smyčky do sebe sama pro všechny symboly abecedy Σ. Všechny stávající přechody zachováme a pro každou dvojici stavu q ∈ Q a symbolu a ∈ Σ, kde přechod nebyl definován, přidáme přechod z q na symbol a právě do q_∅.
 - determinizace
-  - Algoritmus vychází z podmnožinové konstrukce, kde stavy výsledného DKA tvoří podmnožiny stavů původního NKA. Začneme jednoprvkovou množinou {q_0n} jako počátečním stavem a postupně pro každou dosud nezpracovanou podmnožinu S a každý symbol a ∈ Σ vypočítáme cílový stav jako sjednocení δ_D(S, a) = ⋃_{p ∈ S} δ_N(p, a); pokud taková podmnožina ještě není mezi stavy DKA, přidáme ji jako nezpracovanou. Stav výsledného DKA je koncový tehdy, obsahuje-li alespoň jeden koncový stav z původního NKA (S ∩ F_N ≠ ∅). Výstupem je vždy úplně určený DKA a v nejhorším případě má algoritmus složitost O(2^n).
-  - Krátký příklad (NKA pro binární řetězce končící na 1):
-    - Původní NKA: Σ = {0, 1}, start A, koncový {B}. Přechody: A na 0 → {A}, na 1 → {A, B}; B nemá žádné přechody (∅).
-    - Postup determinizace:
-      1. Počáteční stav {A}: na 0 → {A}, na 1 → {A, B} (nový stav, navíc obsahuje B, takže je koncový).
-      2. Zpracování {A, B}: na 0 → δ(A, 0) ∪ δ(B, 0) = {A}; na 1 → δ(A, 1) ∪ δ(B, 1) = {A, B}.
-    - Výsledný DKA má stavy {A} (start) a {A, B} (koncový).
+  - Algoritmus vychází z podmnožinové konstrukce, kde stavy výsledného DKA tvoří podmnožiny stavů původního NKA. Začneme jednoprvkovou množinou {q₀ₙ} jako počátečním stavem a postupně pro každou dosud nezpracovanou podmnožinu S a každý symbol a ∈ Σ vypočítáme cílový stav jako sjednocení δ_D(S, a) = ⋃_{p ∈ S} δ_N(p, a); pokud taková podmnožina ještě není mezi stavy DKA, přidáme ji jako nezpracovanou. Stav výsledného DKA je koncový tehdy, obsahuje-li alespoň jeden koncový stav z původního NKA (S ∩ F_N ≠ ∅). Výstupem je vždy úplně určený DKA a v nejhorším případě má algoritmus složitost O(2ⁿ).
+  - příklad:
+    - uvažujte následující nedeterministický konečný automat:
+      +-----+---------+-------+-------+
+      |     | 0       | 1     | 2     |
+      +-----+---------+-------+-------+
+      | → A | {B,C}   | ∅     | {D}   |
+      |   B | {C}     | {A,B} | ∅     |
+      | ← C | {A,B,C} | ∅     | {D}   |
+      | ← D | {D}     | {A,D} | {B,D} |
+      +-----+---------+-------+-------+
+    - výsledný deterministický konečný automat:
+      +-------------+-----------+---------+-------+
+      |             | 0         | 1       | 2     |
+      +-------------+-----------+---------+-------+
+      | → {A}       | {B,C}     | ∅       | {D}   |
+      | ← {B,C}     | {A,B,C}   | {A,B}   | {D}   |
+      | ← {D}       | {D}       | {A,D}   | {B,D} |
+      | ← {A,B,C}   | {A,B,C}   | {A,B}   | {D}   |
+      |   {A,B}     | {B,C}     | {A,B}   | {D}   |
+      | ← {A,D}     | {B,C,D}   | {A,D}   | {B,D} |
+      | ← {B,D}     | {C,D}     | {A,B,D} | {B,D} |
+      | ← {B,C,D}   | {A,B,C,D} | {A,B,D} | {B,D} |
+      | ← {C,D}     | {A,B,C,D} | {A,D}   | {B,D} |
+      | ← {A,B,D}   | {B,C,D}   | {A,B,D} | {B,D} |
+      | ← {A,B,C,D} | {A,B,C,D} | {A,B,D} | {B,D} |
+      |   ∅         | ∅         | ∅       | ∅     |
+      +-------------+-----------+---------+-------+
+
 - minimalizace (poradi algo ktere provest pred normalizaci, uplne urceni teoreticky neni potreba)
   1. odstranění více počátečních stavů
   2. odstranění eps-přechodů
