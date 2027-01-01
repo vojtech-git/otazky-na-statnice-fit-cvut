@@ -22,15 +22,22 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   4. odstranění nedosažitelných stavů
   5. odstranění zbytečných stavů
 
-- více startů -> odstranění ε -> determinizace -> odstranění nedosažitelných a zbytečných stavů -> minimalizace DKA
-
 - doplněk KA
 - průnik KA
-- sjednocení, součin, iterace KA
+- sjednocení
+- součin
+- iterace KA
 
-- Regulární gramatika (typ 3) a převod na KA – Znát tvar pravidel ($A \to aB$, $A \to a$, a výjimka $S \to \epsilon$, pokud $S$ není vpravo) a vědět, jak si je triviálně představit jako hrany v automatu (převod RG $\leftrightarrow$ NKA).
+- regulární gramatika
+  - tvar pravidel (A -> aB, A -> a, a výjimka S -> eps, pokud S není vpravo) 
+  - převod RG -> NKA
+  - NKA -> RG
 
-- Znát tři základní operace (+, ., *)
+- regulární výraz
+  - znát tři základní operace (+, ., *)
+  - převod RV -> NKA
+  - NKA -> RV
+
 
 - Ardenova věta a regulární rovnice – Zapamatovat si dva vzorce:
   - pravá rovnice $x = \alpha x + \beta \Rightarrow x = \alpha^* \beta$,
