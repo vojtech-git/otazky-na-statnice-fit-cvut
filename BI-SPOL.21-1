@@ -1,5 +1,15 @@
 BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné automaty. Determinizace konečného automatu. Minimalizace deterministického konečného automatu. Operace s konečnými automaty. Regulární gramatiky, regulární výrazy, regulární rovnice.;BI-AAG.21
 
+# DKA, NKA
+- deterministický konečný automat (M) - (Q, Σ, δ, q_0, F)
+  - Q je konečná množina vnitřních stavů
+  - Σ je konečná vstupní abeceda
+  - δ je zobrazení z Q × Σ do Q
+  - q_0 ∈ Q je počáteční stav
+  - F ⊆ Q je množina koncových stavů
+
+
+
 # Základní pojmy
 - abeceda (Σ) - konečná množina symbolů
 - řetězec - konečná posloupnost symbolů
@@ -62,6 +72,8 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - úplně určený DKA - Deterministický konečný automat M = (Q, Σ, δ, q_0, F) nazveme úplně určený, když zobrazení δ(q, a) je definováno pro všechny dvojice stavů q ∈ Q a vstupních symbolů a ∈ Σ.
   - doplněk DKA na úplně určený - přidáme nulový stav q_∅, pokud není definovaný přechod δ(q, a) pak přidáme δ(q, a) -> q_∅
 - nedeterministický konečný automat - δ je zobrazení z Q × Σ do množiny všech podmnožin Q (značíme 2^Q) (jinak všechno jako det.)
+- dosazitelny stav: takove do ktereho se dostaneme ze q_0
+- algo. odstraneni nedosazitelnych stavu
 
 
 - [5] Kleeneova věta - Jazyk je regulární právě tehdy, když je přijímán konečným automatem (základ vzájemné převoditelnosti mezi RG, RV a KA).
