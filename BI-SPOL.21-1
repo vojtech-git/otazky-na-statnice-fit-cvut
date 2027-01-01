@@ -9,6 +9,19 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - F ⊆ Q je množina koncových stavů
 - nedeterministický konečný automat - δ je zobrazení z Q × Σ do množiny všech podmnožin Q (značíme 2^Q) (jinak všechno jako det.)
 
+- odstranění více počátečních stavů
+- odstranění eps-přechodů
+- odstranění nedosažitelných stavů
+- odstranění zbytečných stavů
+- doplnění DKA na úplně určený
+- determinizace
+- minimalizace
+  1. odstranění více počátečních stavů
+  2. odstranění eps-přechodů
+  3. determinizace
+  4. odstranění nedosažitelných stavů
+  5. odstranění zbytečných stavů
+
 - více startů -> odstranění ε -> determinizace -> odstranění nedosažitelných a zbytečných stavů -> minimalizace DKA
 
 - doplněk KA
