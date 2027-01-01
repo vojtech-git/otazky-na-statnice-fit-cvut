@@ -53,17 +53,6 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - Σ - konečná množina terminálních symbolů (Σ ∩ N = ∅)
   - P - množina pravidel ((N ∪ Σ)∗.N.(N ∪ Σ)∗ × (N ∪ Σ)∗)
   - S ∈ N - počáteční symbol gramatiky
-- x => y - G = (N, Σ, P, S), x, y ∈ (N ∪ Σ)∗. Říkáme, že x přímo derivuje y (x ⇒ y), jestliže existuje (α → β) ∈ P a γ, δ ∈ (N ∪ Σ)∗ takové, že x = γαδ, y = γβδ
-  - (prostě ŘETĚZEC x přimo derivuje ŘETĚZEC y pokud se z x na y dostanu jednim pravidlem)
-  - pozor že jde o vztah řetězců ne pravidel nebo něčeho jinýho
-- α =>^k β - jestliže existuje posloupnost α0, α1, ..., αk, pro k ≥ 0, k + 1 řetězců takových, že α = α_0, α_i−1 ⇒ α_i pro 1 ≤ i ≤ k, a αk = β. Tuto posloupnost nazveme derivací řetězce β z řetězce α, která má délku k v gramatice G.
-  - a => b pokud se z a dostaneme na b pres nekolik pravidel
-- α =>^+ β - α derivuje β po nenulovém počtu kroků
-- α =>^* β - α derivuje β po libovolném počtu kroků
-- větná forma - řetězec přijmaný gramatikou
-- věta - větná forma, která neobsahuje žádné neterminální symboly
-- jazyk generovaný gramatikou (L(G)) - množina všech vět generovaných gramatikou G
-- G1 a G2 jsou ekvivalentní pokud L(G1) = L(G2)
 
 # Klasifikace jazyků
 - rekurzivně spočetný - turingův stroj
@@ -72,7 +61,6 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - A → α, kde A ∈ N, α ∈ (N ∪ Σ)^*
 - regulární - konečný automat
   - A → aB nebo A → a, kde A, B ∈ N, a ∈ Σ, S → ε pokud se S nevyskytuje na pravé straně žádného pravidla
-  - všechny konečné jazyky jsou regulární
   - regulární jazyky jsou uzavřené na sjednocení, součin, iteraci a doplněk
 -  regulární ⊆ bezkontextový ⊆ kontextový ⊆ rekurzivně spočetný
 - jazyk L = {0^n 1^n : n >= 1} je bezkontextový (umí ho vygenerovat gramatika S -> 0S1 | 01), ale není regulární, protože konečný automat si nedokáže „pamatovat“ libovolně velký počet nul (Zatímco nadmnožina {0,1}^+ regulární je)
@@ -84,12 +72,10 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - δ je zobrazení z Q × Σ do Q
   - q_0 ∈ Q je počáteční stav
   - F ⊆ Q je množina koncových stavů
-- konfigurace automatu: Nechť M = (Q, Σ, δ, q_0, F) je konečný automat. Dvojici (q, w) ∈ Q × Σ* nazveme konfigurací konečného automatu M. Konfiguraci (q_0, w) nazveme počáteční konfigurací konečného automatu M, konfiguraci (q, ε), kde q ∈ F, nazveme přijímající konfigurací konečného automatu M
-- přechod DKA - Nechť M = (Q, Σ, δ, q_0, F) je deterministický konečný automat. Nechť ⊢_m je relace nad Q × Σ* (tj. podmnožina (Q × Σ*) × (Q × Σ*)) taková, že (q, w) ⊢ₘ (p, w') právě tehdy, když w = aw' a δ(q, a) = p pro nějaké a ∈ Σ, w' ∈ Σ*. Prvek relace ⊢_m nazveme přechodem v automatu M
-- jazyk přijímaný DKA - L(M) = {w : w ∈ Σ*, ∃q ∈ F : (q_0, w) ⊢* (q, ε)} je jazyk přijímaný automatem M
+
 - úplně určený DKA - Deterministický konečný automat M = (Q, Σ, δ, q_0, F) nazveme úplně určený, když zobrazení δ(q, a) je definováno pro všechny dvojice stavů q ∈ Q a vstupních symbolů a ∈ Σ.
   - doplněk DKA na úplně určený - přidáme nulový stav q_∅, pokud není definovaný přechod δ(q, a) pak přidáme δ(q, a) -> q_∅
-- nedeterministický konečný automat - δ je zobrazení z Q × Σ do množiny všech podmnožin Q (značíme 2^Q) (jinak všechno jako det.)
+  
 - dosazitelny stav: takove do ktereho se dostaneme ze q_0
 - algo. odstraneni nedosazitelnych stavu
 
