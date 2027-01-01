@@ -41,6 +41,9 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 
 # V odpovědích vyžadovali:
 - casova a pametova slozitost algo minimalizace - V nejhorším možném případě se může NKA během výpočtu postupně vyskytnout ve všech možných podmnožinách svých n stavů — příslušný DKA by tak měl 2n stavů. Odtud plyne časová složitost tohoto algoritmu, která je O(2n), kde n je počet stavů NKA.
+- znát zakladní pojmy: jazyk, abeceda, retezec...
+
+
 
 
 # Základní pojmy
@@ -78,18 +81,4 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - regulární jazyky jsou uzavřené na sjednocení, součin, iteraci a doplněk
 -  regulární ⊆ bezkontextový ⊆ kontextový ⊆ rekurzivně spočetný
 - jazyk L = {0^n 1^n : n >= 1} je bezkontextový (umí ho vygenerovat gramatika S -> 0S1 | 01), ale není regulární, protože konečný automat si nedokáže „pamatovat“ libovolně velký počet nul (Zatímco nadmnožina {0,1}^+ regulární je)
-
-# Deterministické a nedeterministické konečné automaty
-- automat (M) - (Q, Σ, δ, q0, F)
-  - Q je konečná množina vnitřních stavů
-  - Σ je konečná vstupní abeceda
-  - δ je zobrazení z Q × Σ do Q
-  - q_0 ∈ Q je počáteční stav
-  - F ⊆ Q je množina koncových stavů
-
-- úplně určený DKA - Deterministický konečný automat M = (Q, Σ, δ, q_0, F) nazveme úplně určený, když zobrazení δ(q, a) je definováno pro všechny dvojice stavů q ∈ Q a vstupních symbolů a ∈ Σ.
-  - doplněk DKA na úplně určený - přidáme nulový stav q_∅, pokud není definovaný přechod δ(q, a) pak přidáme δ(q, a) -> q_∅
-  
-- dosazitelny stav: takove do ktereho se dostaneme ze q_0
-- algo. odstraneni nedosazitelnych stavu
 
