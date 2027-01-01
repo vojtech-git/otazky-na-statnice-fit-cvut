@@ -12,7 +12,34 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - odstranění více počátečních stavů
   - Přidáme nový stav q_0, který se stane jediným počátečním stavem, zachováme všechny původní přechody a z q_0 zavedeme ε-přechody do všech původních počátečních stavů (δ'(q_0, ε) = I). Výsledkem je ekvivalentní NKA s ε-přechody.
 - odstranění eps-přechodů
-  - Ponecháme stejnou množinu stavů, abecedu i počáteční stav a pro každý stav q vypočítáme tzv. ε-closure(q), tedy množinu všech stavů dosažitelných z q pouze pomocí ε-přechodů (včetně samotného q (pokud z q do q vede eps prechod)). Nová přechodová funkce pro stav q a symbol a bude sjednocením přechodů na symbol a ze všech stavů v ε-closure(q) a stav q označíme jako koncový, pokud jeho ε-closure obsahuje alespoň jeden původní koncový stav.
+  - Ponecháme stejnou množinu stavů, abecedu i počáteční stav a pro každý stav q vypočítáme tzv. ε-closure(q), tedy množinu všech stavů dosažitelných z q pouze pomocí ε-přechodů (včetně samotného q). Nová přechodová funkce pro stav q a symbol a bude sjednocením přechodů na symbol a ze všech stavů v ε-closure(q) a stav q označíme jako koncový, pokud jeho ε-closure obsahuje alespoň jeden původní koncový stav.
+  - příklad
+    - mechť je dán následující NKA s ε-přechody:
+      +-----+-----------+-----+--------+
+      |     | a         | b   | ε      |
+      +-----+-----------+-----+--------+
+      | → A | ∅        | {E}  | {E, G} |
+      |   B | {A}       | {G}  | {H}    |
+      | ← E | {B, E, G} | {G}  | ∅     |
+      |   G | {B}       | ∅   | ∅     |
+      | ← H | {B, E}    | ∅   | {A, B} |
+      +-----+-----------+-----+--------+
+    - nejprve vypočítáme ε-uzávěr pro každý stav:
+      - ε-closure(A) = {A, E, G},
+      - ε-closure(B) = {A, B, E, G, H},
+      - ε-closure(E) = {E},
+      - ε-closure(G) = {G},
+      - ε-closure(H) = {A, B, E, G, H}.
+    - výsledný NKA (všimněte si, že má jinou množinu koncových stavů než původní automat):
+      +-----+--------------+--------+
+      |     | a            | b      |
+      +-----+--------------+--------+
+      | ↔ A | {B, E, G}    | {E, G} |
+      | ← B | {A, B, E, G} | {E, G} |
+      | ← E | {B, E, G}    | {G}    |
+      |   G | {B}          | ∅     |
+      | ← H | {A, B, E, G} | {E, G} |
+      +-----+--------------+--------+
 - odstranění nedosažitelných stavů
   - Prohledáváním grafu (např. BFS nebo DFS) z počátečního stavu q_0 po směru hran (včetně případných ε-přechodů) najdeme množinu všech dosažitelných stavů. Ostatní stavy a související přechody odstraníme a koncové stavy omezíme na průnik s dosažitelnými stavy.
 - odstranění zbytečných stavů
