@@ -52,7 +52,7 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - Do automatu přidáme nový tzv. nulový stav q_∅ a přidáme z něj smyčky do sebe sama pro všechny symboly abecedy Σ. Všechny stávající přechody zachováme a pro každou dvojici stavu q ∈ Q a symbolu a ∈ Σ, kde přechod nebyl definován, přidáme přechod z q na symbol a právě do q_∅.
   
 # determinizace
-  - Algoritmus vychází z podmnožinové konstrukce, kde stavy výsledného DKA tvoří podmnožiny stavů původního NKA. Začneme jednoprvkovou množinou {q₀ₙ} jako počátečním stavem a postupně pro každou dosud nezpracovanou podmnožinu S a každý symbol a ∈ Σ vypočítáme cílový stav jako sjednocení δ_D(S, a) = ⋃_{p ∈ S} δ_N(p, a); pokud taková podmnožina ještě není mezi stavy DKA, přidáme ji jako nezpracovanou. Stav výsledného DKA je koncový tehdy, obsahuje-li alespoň jeden koncový stav z původního NKA (S ∩ F_N ≠ ∅). Výstupem je vždy úplně určený DKA a v nejhorším případě má algoritmus složitost O(2ⁿ).
+  - Algoritmus vychází z podmnožinové konstrukce, kde stavy výsledného DKA tvoří podmnožiny stavů původního NKA. Začneme jednoprvkovou množinou {q_0n} jako počátečním stavem a postupně pro každou dosud nezpracovanou podmnožinu S a každý symbol a ∈ Σ vypočítáme cílový stav jako sjednocení δ_D(S, a) = ⋃_{p ∈ S} δ_N(p, a). Pokud taková podmnožina ještě není mezi stavy DKA, přidáme ji jako nezpracovanou. Stav výsledného DKA je koncový tehdy, obsahuje-li alespoň jeden koncový stav z původního NKA (S ∩ F_N ≠ ∅). Výstupem je vždy úplně určený DKA a v nejhorším případě má algoritmus složitost O(2^n).
   - příklad:
     - uvažujte následující nedeterministický konečný automat:
       +-----+---------+-------+-------+
