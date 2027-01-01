@@ -24,6 +24,9 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - levá rovnice $x = x\alpha + \beta \Rightarrow x = \beta \alpha^*$,
   - a umět z jednoduchého 2–3 stavového automatu napsat soustavu rovnic a vyřešit ji dosazováním pro počáteční stav (převod KA $\to$ RV).
 
+# V odpovedi vyzadovali:
+- casova a pametova slozitost algo minimalizace
+
 
 # Základní pojmy
 - abeceda (Σ) - konečná množina symbolů
