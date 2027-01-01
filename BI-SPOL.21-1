@@ -15,7 +15,7 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 # odstranění eps-přechodů
   - Ponecháme stejnou množinu stavů, abecedu i počáteční stav a pro každý stav q vypočítáme tzv. ε-closure(q), tedy množinu všech stavů dosažitelných z q pouze pomocí ε-přechodů (včetně samotného q). Nová přechodová funkce pro stav q a symbol a bude sjednocením přechodů na symbol a ze všech stavů v ε-closure(q) a stav q označíme jako koncový, pokud jeho ε-closure obsahuje alespoň jeden původní koncový stav.
   - příklad
-    - mechť je dán následující NKA s ε-přechody:
+    - nechť je dán následující NKA s ε-přechody:
       +-----+-----------+-----+--------+
       |     | a         | b   | ε      |
       +-----+-----------+-----+--------+
