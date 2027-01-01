@@ -7,7 +7,22 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - δ je zobrazení z Q × Σ do Q
   - q_0 ∈ Q je počáteční stav
   - F ⊆ Q je množina koncových stavů
+- nedeterministický konečný automat - δ je zobrazení z Q × Σ do množiny všech podmnožin Q (značíme 2^Q) (jinak všechno jako det.)
 
+- více startů -> odstranění ε -> determinizace -> odstranění nedosažitelných a zbytečných stavů -> minimalizace DKA
+
+- doplněk KA
+- průnik KA
+- sjednocení, součin, iterace KA
+
+- Regulární gramatika (typ 3) a převod na KA – Znát tvar pravidel ($A \to aB$, $A \to a$, a výjimka $S \to \epsilon$, pokud $S$ není vpravo) a vědět, jak si je triviálně představit jako hrany v automatu (převod RG $\leftrightarrow$ NKA).
+
+- Znát tři základní operace (+, ., *)
+
+- Ardenova věta a regulární rovnice – Zapamatovat si dva vzorce:
+  - pravá rovnice $x = \alpha x + \beta \Rightarrow x = \alpha^* \beta$,
+  - levá rovnice $x = x\alpha + \beta \Rightarrow x = \beta \alpha^*$,
+  - a umět z jednoduchého 2–3 stavového automatu napsat soustavu rovnic a vyřešit ji dosazováním pro počáteční stav (převod KA $\to$ RV).
 
 
 # Základní pojmy
