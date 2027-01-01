@@ -21,6 +21,7 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   3. determinizace
   4. odstranění nedosažitelných stavů
   5. odstranění zbytečných stavů
+  6. minimalizace
 
 - doplněk KA
 - průnik KA
