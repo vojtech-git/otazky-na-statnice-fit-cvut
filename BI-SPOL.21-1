@@ -39,13 +39,7 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - převod RV -> NKA
   - NKA -> RV
 
-
-- Ardenova věta a regulární rovnice – Zapamatovat si dva vzorce:
-  - pravá rovnice $x = \alpha x + \beta \Rightarrow x = \alpha^* \beta$,
-  - levá rovnice $x = x\alpha + \beta \Rightarrow x = \beta \alpha^*$,
-  - a umět z jednoduchého 2–3 stavového automatu napsat soustavu rovnic a vyřešit ji dosazováním pro počáteční stav (převod KA $\to$ RV).
-
-# V odpovedi vyzadovali:
+# V odpovědích vyžadovali:
 - casova a pametova slozitost algo minimalizace - V nejhorším možném případě se může NKA během výpočtu postupně vyskytnout ve všech možných podmnožinách svých n stavů — příslušný DKA by tak měl 2n stavů. Odtud plyne časová složitost tohoto algoritmu, která je O(2n), kde n je počet stavů NKA.
 
 
