@@ -35,6 +35,7 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 
 - regulární výraz
   - znát tři základní operace (+, ., *)
+  - rovinice a jak se řeší (levá a pravá)
   - převod RV -> NKA
   - NKA -> RV
 
