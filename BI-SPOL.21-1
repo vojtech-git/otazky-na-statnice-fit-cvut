@@ -45,7 +45,6 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - L^n - L.L^(n−1), L^0 = {ε}
 - L* - L^0 ∪ L^1 ∪ L^2 ∪ ... ∪ L^inf
 - L+ - L^1 ∪ ... ∪ L^inf
-- sjednocení, průnik, rozdíl (triviální, je to množina)
 
 # Gramatiky
 - gramatika (G) - (N, Σ, P, S)
