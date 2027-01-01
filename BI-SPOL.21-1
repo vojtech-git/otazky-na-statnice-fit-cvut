@@ -102,9 +102,9 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
       | ← K | A | C |
       +-----+---+---+
     - ukažme si, jak tento automat převést na ekvivalentní minimální DKA
-      1. Nejprve odstraníme nedosažitelné stavy (zde stav G).
-      2. Dále odstraníme zbytečné stavy (zde stavy H a I).
-      3. Následně najdeme ekvivalentní stavy:
+      1. nejprve odstraníme nedosažitelné stavy (zde stav G)
+      2. dále odstraníme zbytečné stavy (zde stavy H a I)
+      3. následně najdeme ekvivalentní stavy:
        +---+---+---++----+---+---++----+---+---++----+---+---++----+
        |   | 0 | 1 || ~₀ | 0 | 1 || ~₁ | 0 | 1 || ~₂ | 0 | 1 || ~₃ |
        +---+---+---++----+---+---++----+---+---++----+---+---++----+
@@ -117,8 +117,8 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
        | J | A | C || A  | A | A || B  | A | A || J  | A | A || J  |
        | K | A | C || D  | A | A || K  | A | A || K  | A | A || K  |
        +---+---+---++----+---+---++----+---+---++----+---+---++----+
-    - Konvence: Ve sloupcích ~₀, ~₁, ~₂ a ~₃ reprezentujeme třídy ekvivalence vždy jménem prvního (v lexikografickém pořadí) reprezentanta této třídy.
-    - Třídy ekvivalence jsou tedy: {A,C}, {B}, {D,F}, {E}, {J}, {K}. Výsledný minimální DKA:
+    - konvence: ve sloupcích ~₀, ~₁, ~₂ a ~₃ reprezentujeme třídy ekvivalence vždy jménem prvního (v lexikografickém pořadí) reprezentanta této třídy
+    - třídy ekvivalence jsou tedy: {A,C}, {B}, {D,F}, {E}, {J}, {K}. Výsledný minimální DKA:
       +---------+-------+-------+
       |         | 0     | 1     |
       +---------+-------+-------+
