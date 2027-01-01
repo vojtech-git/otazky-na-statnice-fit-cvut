@@ -9,9 +9,9 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - F ⊆ Q je množina koncových stavů
 - nedeterministický konečný automat - δ je zobrazení z Q × Σ do množiny všech podmnožin Q (značíme 2^Q) (jinak všechno jako det.)
 
-# odstranění více počátečních stavů
-  - Přidáme nový stav q_0, který se stane jediným počátečním stavem, zachováme všechny původní přechody a z q_0 zavedeme ε-přechody do všech původních počátečních stavů (δ'(q_0, ε) = I). Výsledkem je ekvivalentní NKA s ε-přechody.
-  
+- odstranění více počátečních stavů
+  - Přidáme nový stav q₀ (q_0 ∉ Q), který se stane jediným počátečním stavem, a zachováme všechny původní stavy i přechody (původní počáteční stavy I v automatu necháme pro případ, že do nich vedou nějaké hrany). Pro každý symbol a ∈ Σ přidáme z q_0 přechody jako sjednocení přechodů ze všech původních počátečních stavů: δ'(q_0, a) = ⋃_{q ∈ I} δ(q, a). Pokud byl alespoň jeden původní počáteční stav koncový (I ∩ F ≠ ∅), označíme jako koncový i nový stav q_0 (F' = F ∪ {q_0}), aby automat dál přijímal ε. Výsledkem je rovnou NKA bez ε-přechodů.
+
 # odstranění eps-přechodů
   - Ponecháme stejnou množinu stavů, abecedu i počáteční stav a pro každý stav q vypočítáme tzv. ε-closure(q), tedy množinu všech stavů dosažitelných z q pouze pomocí ε-přechodů (včetně samotného q). Nová přechodová funkce pro stav q a symbol a bude sjednocením přechodů na symbol a ze všech stavů v ε-closure(q) a stav q označíme jako koncový, pokud jeho ε-closure obsahuje alespoň jeden původní koncový stav.
   - příklad
