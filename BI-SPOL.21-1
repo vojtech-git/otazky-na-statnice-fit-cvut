@@ -10,17 +10,23 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - nedeterministický konečný automat - δ je zobrazení z Q × Σ do množiny všech podmnožin Q (značíme 2^Q) (jinak všechno jako det.)
 
 - odstranění více počátečních stavů
-  - 
+  - Přidáme nový stav q_0, který se stane jediným počátečním stavem, zachováme všechny původní přechody a z q_0 zavedeme ε-přechody do všech původních počátečních stavů (δ'(q_0, ε) = I). Výsledkem je ekvivalentní NKA s ε-přechody.
 - odstranění eps-přechodů
-  - 
+  - Ponecháme stejnou množinu stavů, abecedu i počáteční stav a pro každý stav q vypočítáme tzv. ε-closure(q), tedy množinu všech stavů dosažitelných z q pouze pomocí ε-přechodů (včetně samotného q (pokud z q do q vede eps prechod)). Nová přechodová funkce pro stav q a symbol a bude sjednocením přechodů na symbol a ze všech stavů v ε-closure(q) a stav q označíme jako koncový, pokud jeho ε-closure obsahuje alespoň jeden původní koncový stav.
 - odstranění nedosažitelných stavů
-  - 
+  - Prohledáváním grafu (např. BFS nebo DFS) z počátečního stavu q_0 po směru hran (včetně případných ε-přechodů) najdeme množinu všech dosažitelných stavů. Ostatní stavy a související přechody odstraníme a koncové stavy omezíme na průnik s dosažitelnými stavy.
 - odstranění zbytečných stavů
-  - 
+  - Najdeme všechny užitečné stavy (tj. takové, ze kterých vede cesta do nějakého koncového stavu) prohledáváním grafu od všech koncových stavů F proti směru hran. Zbytečné stavy a jejich přechody odstraníme. Jedinou výjimkou je počáteční stav q_0, který v automatu ponecháme vždy, i kdyby byl zbytečný (každý KA musí mít počáteční stav).
 - doplnění DKA na úplně určený
-  - 
+  - Do automatu přidáme nový tzv. nulový stav q_∅ a přidáme z něj smyčky do sebe sama pro všechny symboly abecedy Σ. Všechny stávající přechody zachováme a pro každou dvojici stavu q ∈ Q a symbolu a ∈ Σ, kde přechod nebyl definován, přidáme přechod z q na symbol a právě do q_∅.
 - determinizace
-  - 
+  - Algoritmus vychází z podmnožinové konstrukce, kde stavy výsledného DKA tvoří podmnožiny stavů původního NKA. Začneme jednoprvkovou množinou {q_0n} jako počátečním stavem a postupně pro každou dosud nezpracovanou podmnožinu S a každý symbol a ∈ Σ vypočítáme cílový stav jako sjednocení δ_D(S, a) = ⋃_{p ∈ S} δ_N(p, a); pokud taková podmnožina ještě není mezi stavy DKA, přidáme ji jako nezpracovanou. Stav výsledného DKA je koncový tehdy, obsahuje-li alespoň jeden koncový stav z původního NKA (S ∩ F_N ≠ ∅). Výstupem je vždy úplně určený DKA a v nejhorším případě má algoritmus složitost O(2^n).
+  - Krátký příklad (NKA pro binární řetězce končící na 1):
+    - Původní NKA: Σ = {0, 1}, start A, koncový {B}. Přechody: A na 0 → {A}, na 1 → {A, B}; B nemá žádné přechody (∅).
+    - Postup determinizace:
+      1. Počáteční stav {A}: na 0 → {A}, na 1 → {A, B} (nový stav, navíc obsahuje B, takže je koncový).
+      2. Zpracování {A, B}: na 0 → δ(A, 0) ∪ δ(B, 0) = {A}; na 1 → δ(A, 1) ∪ δ(B, 1) = {A, B}.
+    - Výsledný DKA má stavy {A} (start) a {A, B} (koncový).
 - minimalizace (poradi algo ktere provest pred normalizaci, uplne urceni teoreticky neni potreba)
   1. odstranění více počátečních stavů
   2. odstranění eps-přechodů
@@ -28,7 +34,22 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   4. odstranění nedosažitelných stavů
   5. odstranění zbytečných stavů
   6. minimalizace
-  - 
+  - automat nesmí mít nedosažitelné ani zbytečné stavy
+  - Minimalizace spočívá v hledání a slučování ekvivalentních stavů DKA . Na začátku (~₀) rozdělíme stavy na dvě třídy ekvivalence: koncové a nekoncové. V každém dalším kroku (~ᵢ₊₁) zjemňujeme rozklad tak, že dva stavy zůstanou ve stejné třídě jen tehdy, pokud i po přečtení libovolného symbolu a ∈ Σ přecházejí do stejné třídy ekvivalence z předchozího kroku ~ᵢ. Algoritmus končí ve chvíli, kdy jsou dva po sobě jdoucí rozklady totožné. Výsledné třídy pak tvoří stavy minimálního DKA (třída obsahující původní q₀ je počáteční, třídy obsahující stavy z F jsou koncové).
+  - Krátký příklad:
+    - Vstupní DKA (již bez nedosažitelných a zbytečných stavů): Σ = {0, 1}, start A, koncové {C, D}.
+      - A: 0 → B, 1 → C
+      - B: 0 → B, 1 → D
+      - C: 0 → C, 1 → C
+      - D: 0 → D, 1 → D
+    - Hledání tříd ekvivalence:
+      - ~₀: {A, B} (nekoncové), {C, D} (koncové).
+      - ~₁:
+        - A jde na 0 do {A, B} a na 1 do {C, D}; B jde na 0 do {A, B} a na 1 do {C, D} ⇒ A a B zůstávají spolu.
+        - C i D jdou na 0 i 1 do {C, D} ⇒ C a D zůstávají spolu.
+      - Rozklad ~₁ je stejný jako ~₀, algoritmus končí.
+    - Výsledný minimální DKA má 2 stavy: {A, B} (start) a {C, D} (koncový), s přechody {A, B} na 0 → {A, B}, na 1 → {C, D}, a smyčkami {C, D} na 0, 1 → {C, D}.
+
 
 - doplněk KA
 - průnik KA
