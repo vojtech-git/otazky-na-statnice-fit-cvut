@@ -197,12 +197,64 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
       - C  → 0B
 
 # regulární výraz
-  - základem jsou tři elementární regulární výrazy: ∅ (prázdný jazyk), ε (jazyk obsahující jen prázdný řetězec) a každý jednotlivý symbol a ∈ Σ
-  - funkce h(x) představuje hodnotu regulárního výrazu, tedy jazyk, který daný regulární výraz x popisuje
-  
-  - rovinice a jak se řeší (levá a pravá)
-  - převod RV -> NKA
-  - NKA -> RV
+- elementární RV: ∅, ε, a ∈ Σ
+- tři základní operace (priorita: * > . > +):
+  - sjednocení: (x + y)  → h(x + y) = h(x) ∪ h(y)
+  - zřetězení:  (x . y)  → h(x . y) = h(x) . h(y)
+  - iterace:    (x)*     → h(x*) = (h(x))*
+- hodnota RV h(x): jazyk, který výraz x reprezentuje (h(∅) = ∅, h(ε) = {ε}, h(a) = {a})
+- klíčové algebraické zákony:
+  - + je komutativní, asociativní, idempotentní (x + x = x), neutrální prvek ∅
+  - . je asociativní, NENÍ komutativní (xy ≠ yx), neutrální prvek ε, nulový prvek ∅
+  - platí levá i pravá distributivita: x(y + z) = xy + xz, (y + z)x = yx + zx
+  - iterace: (x*)* = x*, x* = ε + xx*, x* = (ε + x)*, ∅* = ε, ε* = ε
+
+- regulární rovnice (α, β neobsahují x)
+  - pravá: x = αx + β  ⇒  x = α*β
+  - levá:  x = xα + β  ⇒  x = βα*
+  - postup: roznásobit závorky, vytknout x na správnou stranu, použít vzorec výše
+
+- převod RV → NKA: metoda sousedů (Glushkov)
+  1. Unikátně očíslujeme všechny symboly abecedy ve výrazu V zleva doprava (vznikne V'; ε a ∅ nečíslujeme).
+  2. Vytvoříme množiny:
+     - Z: počáteční symboly (kterými může řetězec z h(V') začínat)
+     - F: koncové symboly (kterými může řetězec z h(V') končit)
+     - P: sousedé (všechny dvojice symbolů, které se v h(V') mohou vyskytnout vedle sebe)
+  3. Sestavíme KA:
+     - Stavy jsou očíslované symboly + nový počáteční stav q₀.
+     - Koncové stavy jsou prvky z F (a navíc q₀, pokud ε ∈ h(V)).
+     - Z q₀ vedeme přechody do stavů v Z, ohodnocené cílovým symbolem bez indexu.
+     - Pro každou dvojici xy ∈ P vedeme přechod ze stavu x do y, ohodnocený symbolem y bez indexu.
+  - Výsledkem je homogenní NKA s jedním počátečním stavem a bez ε-přechodů.
+
+# převod NKA → RV: metoda pravých regulárních rovnic
+  1. každý stav q ∈ Q prohlásíme za neznámou
+  2. pro každou neznámou sestavíme pravou rovnici z odchozích přechodů (hrana A --a--> B přidá na pravou stranu výraz aB; vše spojíme pomocí +)
+  3. do rovnic všech koncových stavů přidáme na pravou stranu + ε
+  4. soustavu rovnic vyřešíme pro neznámou počátečního stavu q₀
+  - příklad
+    - nechť M = ({A, B, C}, {0, 1}, δ, A, {A, C}), kde δ:
+      +-----+---+-----+
+      |     | 0 | 1   |
+      +-----+---+-----+
+      | ↔ A | A | B   |
+      |   B | C | B   |
+      | ← C | B | ∅   |
+      +-----+---+-----+
+    - automat M převedeme na regulární výraz V pomocí metody pravých regulárních rovnic následovně:
+      A = 0A + 1B + ε
+      B = 1B + 0C
+      C = 0B + ε
+      ---------------------------
+      A = 0A + 1B + ε
+      B = 1B + 0(0B + ε)
+      ---------------------------
+      A = 0A + 1B + ε
+      B = 1B + 00B + 0 = (1 + 00)B + 0 = (1 + 00)*0
+      ---------------------------
+      A = 0A + 1(1 + 00)*0 + ε
+      ---------------------------
+      A = 0*(1(1 + 00)*0 + ε) = V
 
 # V odpovědích vyžadovali:
 - casova a pametova slozitost algo minimalizace - V nejhorším možném případě se může NKA během výpočtu postupně vyskytnout ve všech možných podmnožinách svých n stavů — příslušný DKA by tak měl 2n stavů. Odtud plyne časová složitost tohoto algoritmu, která je O(2n), kde n je počet stavů NKA.
@@ -228,9 +280,6 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - L^n - L.L^(n−1), L^0 = {ε}
 - L* - L^0 ∪ L^1 ∪ L^2 ∪ ... ∪ L^inf
 - L+ - L^1 ∪ ... ∪ L^inf
-
-# Gramatiky
-
 
 # Klasifikace jazyků
 - rekurzivně spočetný - turingův stroj
