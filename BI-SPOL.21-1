@@ -135,7 +135,10 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - 3 moznosti:
   - NKA s ε-přechody: Nový počáteční stav q₀ s ε-přechody do q₁ a q₂, stavy i přechody zachováme, F = F₁ ∪ F₂.
   - NKA s více počátečními stavy: Sjednotíme automaty, I = {q₁, q₂}, F = F₁ ∪ F₂.
-  - Paralelní činností (úplně určené KA): Jako průnik, ale koncová je dvojice s alespoň jedním koncovým stavem (F = (F₁ × Q₂) ∪ (Q₁ × F₂)).
+  - Q = Q₁ × Q₂
+    - pro dva DKA všechna (p₁, p₂) ∈ Q a 'a' ∈ Σ definujeme δ((p₁, p₂), a) = (δ₁(p₁, a), δ₂(p₂, a)) 
+    - pro dva NKA δ((p₁, p₂), a) = {(r₁, r₂) : r₁ ∈ δ₁(p₁, a) ∧ r₂ ∈ δ₂(p₂, a)}
+    - počáteční stav nastavíme na q₀ = (q₁, q₂).
 - součin
   - Sjednotíme oba automaty (Q₁ ∩ Q₂ = ∅), start je q₁, koncové jsou F₂ a z každého stavu v F₁ vedeme ε-přechod do q₂.
 - iterace KA
