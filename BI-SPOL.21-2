@@ -2,6 +2,7 @@ BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové aut
 
 # bezkontextová gramatika (BG)
 - A → α, kde α ∈ (N ∪ Σ)* ∧ A ∈ N
+- bezkontextová gramatika není vždy zároveň kontextová, záleží na pravidlech dané gramatiky, neboť bezkontextová gramatika může být zkracující, zatímco kontextová nikoliv, bezkontextová gramatika je však vždy zároveň neomezená
 
 # zásobníkový automat
 
