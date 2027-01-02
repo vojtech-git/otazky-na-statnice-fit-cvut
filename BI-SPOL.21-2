@@ -14,6 +14,36 @@ BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové aut
   - Z_0 ∈ G je počáteční symbol na zásobníku,
   - F ⊆ Q je množina koncových stavů.
 
+# příklad ZA pro jazyk L = {0^n 1^n : n >= 0}
+- prijima prazdnym zasobnikem
+
+R = ({0, 1}, {0, 1}, {Z0, X}, δ, 0, Z0, ∅), kde L_ε(R) = L
+
+Prechodova funkce δ:
+- δ(0, 0, ε)  = {(0, X)}   # precte 0, na zasobnik vlozi X
+- δ(0, ε, ε)  = {(1, ε)}   # prechod ze cteni 0 na cteni 1
+- δ(1, 1, X)  = {(1, ε)}   # precte 1, ze zasobniku odebere X
+- δ(1, ε, Z0) = {(1, ε)}   # odstrani Z0 -> prazdny zasobnik (prijeti)
+
+Diagram (hrana: vstup, pop / push):
+
+         0, ε/X           1, X/ε
+          ┌──┐             ┌──┐
+          │  ▼             │  ▼
+start -> ( 0 ) --ε, ε/ε--> ( 1 )
+                           ▲  │
+                           └──┘
+                          ε, Z0/ε
+
+příklad výpočtu pro vstup 0011:
+(0, 0011, Z0)
+  |- (0, 011, XZ0)
+  |- (0, 11, XXZ0)
+  |- (1, 11, XXZ0)
+  |- (1, 1, XZ0)
+  |- (1, ε, Z0)
+  |- (1, ε, ε)   -> PŘIJATO
+
 # derivační strom
 - zakořeněný uspořádaný (zaleží na pořadí potomků) strom zobrazující syntaktickou strukturu větné formy/věty v BG
 - kořen je S, každý vnitřní vrchol (neterminál A) má zleva doprava syny α_1 ... α_n, pokud existuje pravidlo A -> α_1 ... α_n, listy zleva doprava tvoří výslednou větnou formu nebo větu (mohou obsahovat i ε)
