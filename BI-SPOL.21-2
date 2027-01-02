@@ -30,7 +30,7 @@ BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové aut
     1. |δ(q, a, α)| <= 1
     2. pokud jsou definované přechody pro (q, a, α) a (q, a, β) s α ≠ β, nesmí být α předponou β ani obráceně
     3. totéž platí pro dvojici (q, a, α) a (q, ε, β) (α se může rovnat β)
-  - Na rozdíl od KA má DZA menší výpočetní sílu než NZA (neexistuje obecný převod NZA -> DZA; DZA rozpoznávají jen tzv. deterministické bezkontextové jazyky).
+  - na rozdíl od KA má DZA menší výpočetní sílu než NZA, neexistuje obecný převod NZA -> DZA
 - přijímání koncovým stavem vs. prázdným zásobníkem
   - koncovým stavem: (q_0, w, Z_0) |- * (q, ε, α), kde q ∈ F (na obsahu zásobníku nezáleží)
   - Prázdným zásobníkem: (q_0, w, Z_0) |- * (q, ε, ε), kde q ∈ Q (konvence: F = ∅)
