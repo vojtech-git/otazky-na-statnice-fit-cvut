@@ -5,7 +5,7 @@ BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové aut
 - bezkontextová gramatika není vždy zároveň kontextová, záleží na pravidlech dané gramatiky, neboť bezkontextová gramatika může být zkracující, zatímco kontextová nikoliv, bezkontextová gramatika je však vždy zároveň neomezená
 
 # zásobníkový automat
-- (Q, Σ, G, δ, q₀, Z₀, F)
+- (Q, Σ, G, δ, q_0, Z₀, F)
   - Q je konečná neprázdná množina stavů,
   - Σ je konečná vstupní abeceda,
   - G je konečná neprázdná abeceda zásobníku,
@@ -27,5 +27,13 @@ BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové aut
 - kontrukce shora dolu + sdola nahoru a pochopit jak za pomoci techto ZA cteme slova a tvorime leve a prave rozklady
 
 # CYK
-- ktere algo musi probehnout pred cyk (zbytecne stavy, cykly)
+- pořadí:
+  - vyloučení ε-pravidel
+  - vyloučení jednoduchých pravidel
+  - vyloučení zbytečných symbolů
+    1. vyloučení negenerujících symbolů
+    2. vyloučení nedostupných symbolů
+  - převod do CNF
+  - CYK
+
 - jak funguje CYK
