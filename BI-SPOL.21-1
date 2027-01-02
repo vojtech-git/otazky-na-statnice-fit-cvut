@@ -130,7 +130,7 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - prohodíme koncové a nekoncové stavy (F' = Q \ F)
 - průnik KA
   - podmínka: Q_1 ∩ Q_2 = ∅
-  - vytvoříme kartézský součin stavů Q = Q₁ × Q₂, kde přechod (p₁, p₂) --a--> (r₁, r₂) přidáme právě tehdy, když v M_1 existuje p_1 --a--> r_1 a zároveň v M_2 existuje p_2 --a--> r_2, a koncové stavy jsou F = F_1 × F_2.
+  - vytvoříme kartézský součin stavů Q = Q₁ × Q₂, kde přechod (p₁, p₂) --a--> (r₁, r₂) přidáme právě tehdy, když v M_1 existuje p_1 --a--> r_1 a zároveň v M_2 existuje p_2 --a--> r_2, a koncové stavy jsou ty kde oba dva z dvojice jsou koncove.
 - sjednocení
   - NKA s ε-přechody: Nový počáteční stav q₀ s ε-přechody do q₁ a q₂, stavy i přechody zachováme, F = F₁ ∪ F₂.
   - NKA s více počátečními stavy: Sjednotíme automaty, I = {q₁, q₂}, F = F₁ ∪ F₂.
