@@ -152,9 +152,49 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - S ∈ N - počáteční symbol gramatiky
 - regulární gramatika: A → aB, A → a, výjimka S → ε (pokud se S nevyskytuje na pravé straně žádného pravidla)
 
-  - tvar pravidel (A -> aB, A -> a, a výjimka S -> eps, pokud S není vpravo) 
-  - převod RG -> NKA
-  - NKA -> RG
+# převod RG → NKA
+  - postup:
+    1. pro každý neterminál A ∈ N vytvoříme nekoncový stav A
+    2. stav odpovídající počátečnímu neterminálu S bude počátečním stavem
+    3. přidáme nový koncový stav K (K ∉ N). Pokud gramatika obsahuje pravidlo S → ε, označíme jako koncový navíc i stav S
+    4. pro každé pravidlo A → aB přidáme přechod ze stavu A na symbol a do stavu B
+    5. pro každé pravidlo A → a přidáme přechod ze stavu A na symbol a do koncového stavu K
+  - příklad
+    - regulární gramatika G = ({A, B, S}, {0, 1}, P, S), kde P:
+      - S → ε | 0A | 1B
+      - A → 0A | 1A
+      - B → 1B | 1
+    - výsledný NKA se stavy {S, A, B, K}, start S, koncové {S, K} (kvůli S → ε):
+      +-----+-----+-------+
+      |     | 0   | 1     |
+      +-----+-----+-------+
+      | ↔ S | {A} | {B}   |
+      |   A | {A} | {A}   |
+      |   B | ∅  | {B,K} |
+      | ← K | ∅  | ∅    |
+      +-----+-----+-------+
+
+# převod NKA → RG
+  - postup (bez ε-přechodů):
+    1. pro každý stav vytvoříme v gramatice jeden neterminál
+    2. neterminál odpovídající počátečnímu stavu S bude startovacím neterminálem
+    3. pro přechody B ∈ δ(A, a), kde B je nekoncový stav, přidáme pravidlo A → aB
+    4. pro přechody B ∈ δ(A, a), kde B je koncový stav, přidáme pravidla A → aB | a
+    5. pokud je počáteční stav S zároveň koncový, přidáme pravidlo S → ε, pokud se ale S vyskytuje i na pravé straně nějakého pravidla, vytvoříme nový startovací neterminál S' s pravidlem S' → ε, z původního S pravidlo S → ε odstraníme a všechny pravé strany pravidel z S přidáme také k S'
+  - příklad:
+    - konečný automat M = ({A, B, C}, {0, 1}, δ, A, {A, C}):
+      +-----+-----+-----+
+      |     | 0   | 1   |
+      +-----+-----+-----+
+      | ↔ A | {A} | {B} |
+      |   B | {C} | {B} |
+      | ← C | {B} | ∅  |
+      +-----+-----+-----+
+    - Výsledná regulární gramatika G = ({A', A, B, C}, {0, 1}, P, A'):
+      - A' → ε | 0A | 0 | 1B
+      - A  → 0A | 0 | 1B
+      - B  → 1B | 0C | 0
+      - C  → 0B
 
 # regulární výraz
   - znát tři základní operace (+, ., *)
