@@ -33,7 +33,7 @@ BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové aut
   - na rozdíl od KA má DZA menší výpočetní sílu než NZA, neexistuje obecný převod NZA -> DZA
 - přijímání koncovým stavem vs. prázdným zásobníkem
   - koncovým stavem: (q_0, w, Z_0) |- * (q, ε, α), kde q ∈ F, "musím se z počateční konfigurace dostat na konečný stav" (na obsahu zásobníku nezáleží)
-  - Prázdným zásobníkem: (q_0, w, Z_0) |- * (q, ε, ε), kde q ∈ Q (konvence: F = ∅), "musím se z počáteční konfigurace dostat do konfigurace s prazdným zasobníkem"
+  - prázdným zásobníkem: (q_0, w, Z_0) |- * (q, ε, ε), kde q ∈ Q (konvence: F = ∅), "musím se z počáteční konfigurace dostat do konfigurace s prazdným zasobníkem"
   - obě metody mají stejnou výpočetní sílu (rozpoznávají přesně bezkontextové jazyky) a lze je mezi sebou algoritmicky převádět
 - zásobníkový překladový automat (ZPA)
   - osmice (Q, Σ, G, D, δ, q_0, Z_0, F) – ZA rozšířený o výstupní abecedu D a write-only výstupní pásku
