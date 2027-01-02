@@ -21,3 +21,7 @@ BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové aut
 
 # modely syntaktické analýzy
 - kontrukce shora dolu + sdola nahoru a pochopit jak za pomoci techto ZA cteme slova a tvorime leve a prave rozklady
+
+# CYK
+- ktere algo musi probehnout pred cyk (zbytecne stavy, cykly)
+- jak funguje CYK
