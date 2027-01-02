@@ -1,7 +1,7 @@
 BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové automaty a jejich varianty. Modely syntaktické analýzy bezkontextových jazyků.;BI-AAG.21
 
 # bezkontextová gramatika (BG)
-- A → α, kde α ∈ (N ∪ Σ)* ∧ A ∈ N
+- pravidla: A → α, kde α ∈ (N ∪ Σ)* ∧ A ∈ N
 - bezkontextová gramatika není vždy zároveň kontextová, záleží na pravidlech dané gramatiky, neboť bezkontextová gramatika může být zkracující, zatímco kontextová nikoliv, bezkontextová gramatika je však vždy zároveň neomezená
 
 # zásobníkový automat
@@ -14,14 +14,26 @@ BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové aut
   - Z_0 ∈ G je počáteční symbol na zásobníku,
   - F ⊆ Q je množina koncových stavů.
 
-# derivacni strom
-- co to je jak se tvori
-- priklad
-
+# derivační strom
+- zakořeněný uspořádaný (zaleží na pořadí potomků) strom zobrazující syntaktickou strukturu větné formy/věty v BG
+- kořen je S, každý vnitřní vrchol (neterminál A) má zleva doprava syny α_1 ... α_n, pokud existuje pravidlo A -> α_1 ... α_n, listy zleva doprava tvoří výslednou větnou formu nebo větu (mohou obsahovat i ε)
+- příklad: P = {S -> 0S1 | 01} a věta = 0011
+      S
+    / | \
+   0  S  1
+     / \
+    0   1
+  
 # varianty zásobníkových automatů
 - rozdil mezi DZA NZA
-- rozdil mezi prijmani prazdym zasobnikem a prechodem do koncoveho stavu
-- Zásobníkový překladový automat (ZPA)
+- přijímání koncovým stavem vs. prázdným zásobníkem
+  - koncovým stavem: (q_0, w, Z_0) |- * (q, ε, α), kde q ∈ F (na obsahu zásobníku nezáleží)
+  - Prázdným zásobníkem: (q_0, w, Z_0) |- * (q, ε, ε), kde q ∈ Q (konvence: F = ∅)
+  - obě metody mají stejnou výpočetní sílu (rozpoznávají přesně bezkontextové jazyky) a lze je mezi sebou algoritmicky převádět
+- zásobníkový překladový automat (ZPA)
+  - osmice (Q, Σ, G, D, δ, q_0, Z_0, F) – ZA rozšířený o výstupní abecedu D a write-only výstupní pásku
+  - δ : Q × (Σ ∪ {ε}) × G* -> P(Q × G* × D*) při každém přechodu i zapisuje řetězec na výstup
+  - definuje formální překlad Z ⊆ L × V (koncovým stavem nebo prázdným zásobníkem)
 
 # modely syntaktické analýzy
 - kontrukce shora dolu + sdola nahoru a pochopit jak za pomoci techto ZA cteme slova a tvorime leve a prave rozklady
