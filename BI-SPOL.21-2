@@ -40,8 +40,19 @@ BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové aut
   - δ : Q × (Σ ∪ {ε}) × G* -> P(Q × G* × D*) při každém přechodu i zapisuje řetězec na výstup
   - definuje formální překlad Z ⊆ L × V (koncovým stavem nebo prázdným zásobníkem)
 
-# modely syntaktické analýzy
-- kontrukce shora dolu + sdola nahoru a pochopit jak za pomoci techto ZA cteme slova a tvorime leve a prave rozklady
+# modely syntaktické analýzy (BG -> ZA)
+Syntaktický analyzátor (parser) rozhoduje, zda w ∈ L(G), a zaznamenáváním použitých pravidel určí syntaktickou strukturu:
+- Konstrukce shora dolů (top-down):
+  - Q = {q_0}, Z_0 = S, vrchol zásobníku vlevo, přijímá prázdným zásobníkem (F = ∅).
+  - Expanze: δ(q_0, ε, A) = {(q_0, α)} pro každé pravidlo A -> α.
+  - Srovnání: δ(q_0, a, a) = {(q_0, ε)} pro každé a ∈ Σ.
+  - Posloupnost čísel použitých expanzí dává levý rozklad (odpovídá levé derivaci, kde se vždy přepisuje nejlevější neterminál).
+- Konstrukce zdola nahoru (bottom-up):
+  - Q = {q_0, q_f}, Z_0 nový symbol, vrchol zásobníku vpravo, přijímá koncovým stavem (F = {q_f}).
+  - Přesun (shift): δ(q_0, a, ε) = {(q_0, a)} pro každé a ∈ Σ.
+  - Redukce (reduce): δ(q_0, ε, α) = {(q_0, A)} pro každé pravidlo A -> α.
+  - Přijetí: δ(q_0, ε, Z_0 S) = {(q_f, ε)}.
+  - Posloupnost čísel použitých redukcí dává pravý rozklad (tj. obrácenou posloupnost pravidel pravé derivace, kde se vždy přepisuje nejpravější neterminál).
 
 # CYK
 - pořadí:
