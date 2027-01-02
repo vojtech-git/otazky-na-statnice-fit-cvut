@@ -95,45 +95,33 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
       +-----+---+---+
       |     | 0 | 1 |
       +-----+---+---+
-      |   A | D | B |
-      |   B | J | C |
-      | → C | F | B |
-      | ← D | E | D |
-      | ← E | H | K |
-      | ← F | E | F |
-      | ← G | H | H |
-      |   H | I | H |
-      |   I | H | I |
-      |   J | A | C |
-      | ← K | A | C |
+      | → A | B | C |
+      |   B | A | C |
+      | ← C | D | F |
+      | ← D | D | A |
+      |   E | A | E |
+      |   F | F | F |
       +-----+---+---+
     - ukažme si, jak tento automat převést na ekvivalentní minimální DKA
-      1. nejprve odstraníme nedosažitelné stavy (zde stav G)
-      2. dále odstraníme zbytečné stavy (zde stavy H a I)
+      1. nejprve odstraníme nedosažitelné stavy (zde stav E)
+      2. dále odstraníme zbytečné stavy (zde stav F)
       3. následně najdeme ekvivalentní stavy:
-       +---+---+---++----+---+---++----+---+---++----+---+---++----+
-       |   | 0 | 1 || ~₀ | 0 | 1 || ~₁ | 0 | 1 || ~₂ | 0 | 1 || ~₃ |
-       +---+---+---++----+---+---++----+---+---++----+---+---++----+
-       | A | D | B || A  | D | A || A  | D | B || A  | D | B || A  |
-       | B | J | C || A  | A | A || B  | B | A || B  | J | A || B  |
-       | C | F | B || A  | D | A || A  | D | B || A  | D | B || A  |
-       | D | E | D || D  | D | D || D  | E | D || D  | E | D || D  |
-       | E |   | K || D  |   | D || E  |   | K || E  |   | K || E  |
-       | F | E | F || D  | D | D || D  | E | D || D  | E | D || D  |
-       | J | A | C || A  | A | A || B  | A | A || J  | A | A || J  |
-       | K | A | C || D  | A | A || K  | A | A || K  | A | A || K  |
-       +---+---+---++----+---+---++----+---+---++----+---+---++----+
-    - konvence: ve sloupcích ~₀, ~₁, ~₂ a ~₃ reprezentujeme třídy ekvivalence vždy jménem prvního (v lexikografickém pořadí) reprezentanta této třídy
-    - třídy ekvivalence jsou tedy: {A,C}, {B}, {D,F}, {E}, {J}, {K}. Výsledný minimální DKA:
+       +---+---+---++----+---+---++----+---+---++----+
+       |   | 0 | 1 || ~₀ | 0 | 1 || ~₁ | 0 | 1 || ~₂ |
+       +---+---+---++----+---+---++----+---+---++----+
+       | A | B | C || A  | A | C || A  | A | C || A  |
+       | B | A | C || A  | A | C || A  | A | C || A  |
+       | C | D |   || C  | C |   || C  | D |   || C  |
+       | D | D | A || C  | C | A || D  | D | A || D  |
+       +---+---+---++----+---+---++----+---+---++----+
+    - konvence: ve sloupcích ~₀, ~₁ a ~₂ reprezentujeme třídy ekvivalence vždy jménem prvního (v lexikografickém pořadí) reprezentanta této třídy
+    - třídy ekvivalence jsou tedy: {A,B}, {C}, {D}. Výsledný minimální DKA:
       +---------+-------+-------+
       |         | 0     | 1     |
       +---------+-------+-------+
-      | → {A,C} | {D,F} | {B}   |
-      |   {B}   | {J}   | {A,C} |
-      | ← {D,F} | {E}   | {D,F} |
-      | ← {E}   |       | {K}   |
-      |   {J}   | {A,C} | {A,C} |
-      | ← {K}   | {A,C} | {A,C} |
+      | → {A,B} | {A,B} | {C}   |
+      | ← {C}   | {D}   |       |
+      | ← {D}   | {D}   | {A,B} |
       +---------+-------+-------+
 
 
