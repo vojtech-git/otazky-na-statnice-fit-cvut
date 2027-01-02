@@ -124,19 +124,27 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
       | ← {D}   | {D}   | {A,B} |
       +---------+-------+-------+
 
-
+# operace s KA
 - doplněk KA
+  - podmínka: úplně určený DKA
+  - prohodíme koncové a nekoncové stavy (F' = Q \ F)
 - průnik KA
+  - Paralelní činnost dvou NKA/DKA (nemusí být úplně určené, Q₁ ∩ Q₂ = ∅): stavy jsou dvojice (p₁, p₂) dosažitelné z (q₁, q₂), přechod probíhá současně v obou automatech, koncové jsou dvojice obou koncových stavů (F = F₁ × F₂).
 - sjednocení
+  - NKA s ε-přechody: Nový počáteční stav q₀ s ε-přechody do q₁ a q₂, stavy i přechody zachováme, F = F₁ ∪ F₂.
+  - NKA s více počátečními stavy: Sjednotíme automaty, I = {q₁, q₂}, F = F₁ ∪ F₂.
+  - Paralelní činností (úplně určené KA): Jako průnik, ale koncová je dvojice s alespoň jedním koncovým stavem (F = (F₁ × Q₂) ∪ (Q₁ × F₂)).
 - součin
+  - Sjednotíme oba automaty (Q₁ ∩ Q₂ = ∅), start je q₁, koncové jsou F₂ a z každého stavu v F₁ vedeme ε-přechod do q₂.
 - iterace KA
-
-- regulární gramatika
+  - Nový startovací a zároveň koncový stav q₀ (kvůli ε) s ε-přechodem do q₁; z každého stavu v F₁ vedeme ε-přechod zpět do q₁.
+  
+# regulární gramatika
   - tvar pravidel (A -> aB, A -> a, a výjimka S -> eps, pokud S není vpravo) 
   - převod RG -> NKA
   - NKA -> RG
 
-- regulární výraz
+# regulární výraz
   - znát tři základní operace (+, ., *)
   - rovinice a jak se řeší (levá a pravá)
   - převod RV -> NKA
