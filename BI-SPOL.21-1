@@ -140,9 +140,9 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
     - pro dva NKA δ((p₁, p₂), a) = {(r₁, r₂) : r₁ ∈ δ₁(p₁, a) ∧ r₂ ∈ δ₂(p₂, a)}
     - počáteční stav nastavíme na q₀ = (q₁, q₂).
 - součin
-  - Sjednotíme oba automaty (Q₁ ∩ Q₂ = ∅), start je q₁, koncové jsou F₂ a z každého stavu v F₁ vedeme ε-přechod do q₂.
+  - sjednotíme oba automaty (Q₁ ∩ Q₂ = ∅), start je q₁, koncové jsou F₂ a z každého stavu v F₁ vedeme ε-přechod do q₂
 - iterace KA
-  - Nový startovací a zároveň koncový stav q₀ (kvůli ε) s ε-přechodem do q₁; z každého stavu v F₁ vedeme ε-přechod zpět do q₁.
+  - nový startovací a zároveň koncový stav q_0 (kvůli ε) s ε-přechodem do q_1 (původní počáteční), z každého stavu v F vedeme ε-přechod zpět do q_1
   
 # regulární gramatika
   - tvar pravidel (A -> aB, A -> a, a výjimka S -> eps, pokud S není vpravo) 
