@@ -197,7 +197,9 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
       - C  → 0B
 
 # regulární výraz
-  - znát tři základní operace (+, ., *)
+  - základem jsou tři elementární regulární výrazy: ∅ (prázdný jazyk), ε (jazyk obsahující jen prázdný řetězec) a každý jednotlivý symbol a ∈ Σ
+  - funkce h(x) představuje hodnotu regulárního výrazu, tedy jazyk, který daný regulární výraz x popisuje
+  
   - rovinice a jak se řeší (levá a pravá)
   - převod RV -> NKA
   - NKA -> RV
