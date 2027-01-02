@@ -145,6 +145,13 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
   - nový startovací a zároveň koncový stav q_0 (kvůli ε) s ε-přechodem do q_1 (původní počáteční), z každého stavu v F vedeme ε-přechod zpět do q_1
   
 # regulární gramatika
+- gramatika (G) - (N, Σ, P, S)
+  - N - konečná množina neterminálních symbolů
+  - Σ - konečná množina terminálních symbolů (Σ ∩ N = ∅)
+  - P - množina pravidel ((N ∪ Σ)∗.N.(N ∪ Σ)∗ × (N ∪ Σ)∗)
+  - S ∈ N - počáteční symbol gramatiky
+- regulární gramatika: A → aB, A → a, výjimka S → ε (pokud se S nevyskytuje na pravé straně žádného pravidla)
+
   - tvar pravidel (A -> aB, A -> a, a výjimka S -> eps, pokud S není vpravo) 
   - převod RG -> NKA
   - NKA -> RG
@@ -181,11 +188,7 @@ BI-SPOL.21-1;Regulární jazyky: Deterministické a nedeterministické konečné
 - L+ - L^1 ∪ ... ∪ L^inf
 
 # Gramatiky
-- gramatika (G) - (N, Σ, P, S)
-  - N - konečná množina neterminálních symbolů
-  - Σ - konečná množina terminálních symbolů (Σ ∩ N = ∅)
-  - P - množina pravidel ((N ∪ Σ)∗.N.(N ∪ Σ)∗ × (N ∪ Σ)∗)
-  - S ∈ N - počáteční symbol gramatiky
+
 
 # Klasifikace jazyků
 - rekurzivně spočetný - turingův stroj
