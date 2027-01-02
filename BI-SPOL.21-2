@@ -5,6 +5,14 @@ BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové aut
 - bezkontextová gramatika není vždy zároveň kontextová, záleží na pravidlech dané gramatiky, neboť bezkontextová gramatika může být zkracující, zatímco kontextová nikoliv, bezkontextová gramatika je však vždy zároveň neomezená
 
 # zásobníkový automat
+- (Q, Σ, G, δ, q₀, Z₀, F)
+  - Q je konečná neprázdná množina stavů,
+  - Σ je konečná vstupní abeceda,
+  - G je konečná neprázdná abeceda zásobníku,
+  - δ : Q × (Σ ∪ {ε}) × G* → 𝒫(Q × G*), kde 𝒫(Q × G*) reprezentuje množinu všech konečných podmnožin množiny Q × G*, je přechodová funkce,
+  - q_0 ∈ Q je počáteční stav,
+  - Z_0 ∈ G je počáteční symbol na zásobníku,
+  - F ⊆ Q je množina koncových stavů.
 
 # varianty zásobníkových automatů
 
