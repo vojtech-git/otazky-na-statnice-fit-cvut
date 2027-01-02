@@ -14,6 +14,10 @@ BI-SPOL.21-2;Bezkontextové jazyky: Bezkontextové gramatiky, zásobníkové aut
   - Z_0 ∈ G je počáteční symbol na zásobníku,
   - F ⊆ Q je množina koncových stavů.
 
+# derivacni strom
+- co to je jak se tvori
+- priklad
+
 # varianty zásobníkových automatů
 - rozdil mezi DZA NZA
 - rozdil mezi prijmani prazdym zasobnikem a prechodem do koncoveho stavu
